@@ -26,7 +26,7 @@ const TOWNS: [string, string, string, string][] = [
   ["Enola", "Cumberland County", "6 mi", "patio-pool-pavers.jpg"],
 ];
 const RINGS: [string, string[]][] = [
-  ["0–8 miles", ["New Cumberland", "Lemoyne", "Wormleysburg", "Camp Hill", "Highspire", "Steelton", "Harrisburg", "Shiremanstown", "Lewisberry", "Goldsboro", "Etters", "Enola", "Summerdale", "Marysville", "Mechanicsburg"]],
+  ["0–8 miles", ["New Cumberland", "Lower Allen Township", "Lemoyne", "Wormleysburg", "Camp Hill", "Highspire", "Steelton", "Harrisburg", "Shiremanstown", "Lewisberry", "Goldsboro", "Etters", "Enola", "Summerdale", "Marysville", "Mechanicsburg"]],
   ["8–15 miles", ["Paxtang", "Penbrook", "Newberrytown", "Middletown", "Colonial Park", "Lisburn", "Dillsburg", "Grantham", "Linglestown", "Dauphin", "Hummelstown", "Boiling Springs", "Wellsville", "New Kingstown", "Shermans Dale", "Hershey"]],
   ["15–20 miles", ["Rossville", "Emigsville", "Franklintown", "Manchester", "Mount Wolf", "New Bloomfield", "Carlisle", "Grantville", "Dover", "Bainbridge", "Elizabethtown", "Mount Holly Springs", "Campbelltown", "York", "Palmyra", "Maytown"]],
 ];
@@ -46,7 +46,7 @@ const townSlug = (n: string) => n.toLowerCase().replace(/ /g, "-") + "-pa";
       <Reveal delay={140} style={{ marginTop: "var(--space-12)" }}>
         <StatRow items={[
           { value: "6", label: "Counties inside the radius — Cumberland, Dauphin, York, Perry, Lancaster, Lebanon" },
-          { value: "20 mi", label: "Working radius, measured from New Cumberland" },
+          { value: "30 mi", label: "Working radius, measured from New Cumberland" },
           { value: String(TOWNS_DATA.length), label: "Towns, each with a page of its own" },
         ]} />
       </Reveal>

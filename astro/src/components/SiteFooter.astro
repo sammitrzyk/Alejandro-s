@@ -44,6 +44,7 @@ const phoneHref = `tel:${phone.replace(/\D/g, "")}`;
           <Icon name="phone" size={16} />{phone}
         </a>
         <a href={`mailto:${email}`} style="font:var(--type-small);color:var(--text-on-dark-secondary);text-decoration:none">{email}</a>
+        <a href="/contact/" style="display:block;margin-top:var(--space-2);font:var(--type-small);color:var(--text-on-dark-secondary);text-decoration:none">Contact page</a>
       </div>
       {cols.map(([heading, links]) => (
         <nav>

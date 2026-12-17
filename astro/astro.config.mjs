@@ -8,9 +8,7 @@ export default defineConfig({
   site: SITE,
   integrations: [
     react(),
-    sitemap({
-      filter: (page) => !page.includes("/landscaping/christmas-light-installation/"),
-    }),
+    sitemap(),
   ],
   trailingSlash: "always",
   image: {

@@ -28,12 +28,21 @@ const VIGNETTES = [
 const FOOTER_TOWNS = ["New Cumberland", "Lemoyne", "Wormleysburg", "Camp Hill", "Shiremanstown", "Enola", "Mechanicsburg", "Harrisburg", "Steelton", "Highspire", "Lewisberry", "Marysville", "Middletown", "Dillsburg", "Hummelstown", "Hershey", "Boiling Springs", "Carlisle", "Elizabethtown", "Palmyra", "York"];
 ---
 <Base route="home" headerOverlay footerTowns={FOOTER_TOWNS}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://alejandroslandscapes.com/#website",
+    name: "Alejandro's Landscaping",
+    url: "https://alejandroslandscapes.com",
+    publisher: { "@id": "https://alejandroslandscapes.com/#business" },
+    inLanguage: "en-US",
+  })} />
   <Hero
     image={P + "patio-raised-wall-dusk.jpg"}
     alt="Raised paver patio on a block retaining wall with lit steps beside a house at dusk"
     eyebrow="Alejandro's Landscaping · New Cumberland, PA"
-    title="Landscaping & hardscaping in the Harrisburg area."
-    lede="Paver patios, retaining walls, walkways, planting and commercial landscaping for homes and businesses within twenty miles of New Cumberland."
+    title="Landscaping & hardscaping in New Cumberland, PA."
+    lede="Alejandro's Landscaping installs paver patios, retaining walls, walkways and full landscapes for homeowners and businesses based in New Cumberland and across the West Shore, Harrisburg and Hershey areas."
     credit="Raised patio, block wall and lit steps">
     <Button slot="primary" variant="solidLight" size="lg" href="#estimate">Request an estimate</Button>
     <Button slot="secondary" variant="inverse" size="lg" href={phoneHref}><Icon name="phone" size={16} />{PHONE}</Button>
@@ -69,23 +78,23 @@ const FOOTER_TOWNS = ["New Cumberland", "Lemoyne", "Wormleysburg", "Camp Hill", 
     <Container>
       <Reveal>
         <div style="display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:flex-end;justify-content:space-between;margin-bottom:var(--space-12)">
-          <SectionHead eyebrow="Recent work" title="Recent projects around Harrisburg." style={{ flex: "1 1 340px" }} />
+          <SectionHead eyebrow="Recent work" title="Recent projects around New Cumberland." style={{ flex: "1 1 340px" }} />
           <Button variant="outline" href="/projects/">All projects</Button>
         </div>
       </Reveal>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gap-grid)">
         <Reveal style={{ gridColumn: "span 2", minWidth: 0 }}>
           <ProjectTile size="lg" ratio="16/9" image={P + "firepit-seatwall-night.jpg"} alt="Lit seat wall and gas firepit at night"
-            town="Central PA" service="Seat wall, firepit & lighting" detail="Wall lighting set into the course below the cap, so the light washes the stone instead of glaring at the seat." />
+            town="Central PA" service="Seat wall, firepit & lighting" detail="Wall lighting set into the course below the cap, so the light washes the stone instead of glaring at the seat." href="/hardscaping/fire-features/" />
         </Reveal>
         <Reveal delay={80}>
-          <ProjectTile image={P + "patio-pergola-mulch.jpg"} alt="Patio with pergola and fresh beds" town="Central PA" service="Patio, pergola pad & beds" detail="Slab, beds and lawn regraded in one pass." />
+          <ProjectTile image={P + "patio-pergola-mulch.jpg"} alt="Patio with pergola and fresh beds" town="Central PA" service="Patio, pergola pad & beds" detail="Slab, beds and lawn regraded in one pass." href="/hardscaping/paver-patios/" />
         </Reveal>
         <Reveal delay={160}>
-          <ProjectTile image={P + "patio-pool-pavers.jpg"} alt="Paver patio around a pool" town="Central PA" service="Pool surround" detail="Three-piece modular pattern, soldier-course border cut to the pool radius." />
+          <ProjectTile image={P + "patio-pool-pavers.jpg"} alt="Paver patio around a pool" town="Central PA" service="Pool surround" detail="Three-piece modular pattern, soldier-course border cut to the pool radius." href="/hardscaping/paver-patios/" />
         </Reveal>
         <Reveal delay={240}>
-          <ProjectTile image={P + "residential-lawn-beds.jpg"} alt="Striped lawn and planting beds beside a house" town="Central PA" service="Lawn & bed maintenance" detail="Cut lines re-edged each visit." />
+          <ProjectTile image={P + "residential-lawn-beds.jpg"} alt="Striped lawn and planting beds beside a house" town="Central PA" service="Lawn & bed maintenance" detail="Cut lines re-edged each visit." href="/landscaping/mulch-beds/" />
         </Reveal>
       </div>
     </Container>
@@ -95,7 +104,7 @@ const FOOTER_TOWNS = ["New Cumberland", "Lemoyne", "Wormleysburg", "Camp Hill", 
   <Section tone="light">
     <Container>
       <Reveal>
-        <SectionHead eyebrow="Where we work" title="Landscaping across the Harrisburg area." intro="Camp Hill, Mechanicsburg, Harrisburg, Hershey, New Cumberland and surrounding communities.">
+        <SectionHead eyebrow="Where we work" title="Landscaping across the West Shore." intro="New Cumberland, Camp Hill, Mechanicsburg, Lower Allen Township, Harrisburg, Hershey and surrounding communities.">
           <Button slot="action" variant="outline" href="/service-areas/">Full service area</Button>
         </SectionHead>
       </Reveal>

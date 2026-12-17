@@ -55,14 +55,14 @@ const RELATED: [string, string, string][] = [
   ["Fire features & seat walls", "/hardscaping/fire-features/", "Built into the patio on the same excavation."],
   ["Grading & drainage", "/hardscaping/drainage/", "When water already stands where the patio is going."],
 ];
-const TOWNS = ["Camp Hill", "Mechanicsburg", "New Cumberland", "Lemoyne", "Harrisburg", "Enola", "Hershey", "Hummelstown", "Dillsburg", "Elizabethtown"];
+const TOWNS = ["New Cumberland", "Camp Hill", "Mechanicsburg", "Lemoyne", "Harrisburg", "Enola", "Hershey", "Hummelstown", "Dillsburg", "Elizabethtown"];
 ---
 <Base route="paver-patios" headerOverlay headerActive="Hardscaping">
   <Hero height="min(78vh,700px)" image={P + "patio-raised-wall-dusk.jpg"}
     alt="Raised paver patio on a block retaining wall with lit steps and a seat wall beside the house at dusk"
     eyebrow="Paver patios"
-    title="Built around your property."
-    lede="Custom paver patio design and installation in Camp Hill, Mechanicsburg, Harrisburg, Hershey and communities within twenty miles of New Cumberland."
+    title="Paver Patio Installation in New Cumberland, PA"
+    lede="Built around your property — custom paver patio design and installation in New Cumberland, Camp Hill, Mechanicsburg, Harrisburg, Hershey and communities within about thirty miles."
     credit="Raised patio, block wall base and lit steps">
     <Button slot="primary" variant="solidLight" size="lg" href="#estimate">Request an estimate</Button>
     <Button slot="secondary" variant="inverse" size="lg" href={phoneHref}><Icon name="phone" size={16} />{PHONE}</Button>
@@ -74,7 +74,7 @@ const TOWNS = ["Camp Hill", "Mechanicsburg", "New Cumberland", "Lemoyne", "Harri
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap-grid);margin-top:var(--space-12)">
         <Reveal><ProjectTile ratio="3/4" image={P + "patio-pool-pavers.jpg"} alt="Paver patio cut to the curve of an in-ground pool" town="Central PA" service="Pool pavers" detail="Field cut to the pool radius with a contrasting border." /></Reveal>
         <Reveal delay={80}><ProjectTile ratio="3/4" image={P + "patio-firepit-seatwall-dusk.jpg"} alt="Paver patio at dusk with a round stone firepit, Adirondack chairs and an under-cap lit seat wall" town="Central PA" service="Patio, seat wall & fire pit" detail="Round block fire pit, seat wall lit from under the cap." /></Reveal>
-        <Reveal delay={160}><ProjectTile ratio="3/4" image={P + "patio-pergola-web.png"} alt="Ground-level paver patio with a charcoal soldier-course border under a louvred pergola, framed by black mulch beds" town="Central PA" service="Patio & pergola pad" detail="Two-tone field with a charcoal soldier-course border." /></Reveal>
+        <Reveal delay={160}><ProjectTile ratio="3/4" image={P + "patio-pergola-web.jpg"} alt="Ground-level paver patio with a charcoal soldier-course border under a louvred pergola, framed by black mulch beds" town="Central PA" service="Patio & pergola pad" detail="Two-tone field with a charcoal soldier-course border." /></Reveal>
       </div>
     </Container>
   </Section>
@@ -247,7 +247,7 @@ const TOWNS = ["Camp Hill", "Mechanicsburg", "New Cumberland", "Lemoyne", "Harri
           { question: "How do you prepare the base for a paver patio?", answer: "We excavate, build a compacted stone base, and level the pavers on a clean 1B stone-chip bedding course instead of sand. The base decides whether a patio stays flat through Pennsylvania freeze-thaw.", linkLabel: null, href: null },
           { question: "Can you build a patio on a sloped yard?", answer: "Yes. The patio is cut into the grade, raised on a retaining-wall base, or split into levels with steps. Which one depends on how far the ground falls and where the door sits.", linkLabel: "Retaining walls", href: "/hardscaping/retaining-walls/" },
           { question: "Can you add steps, walls, lighting or a fire feature?", answer: "Yes, and it's simpler at the same time. Wall footings, the patio base and lighting wires all go in during one excavation, instead of cutting into a finished patio later.", linkLabel: "Fire features & seat walls", href: "/hardscaping/fire-features/" },
-          { question: "What areas do you serve?", answer: "Towns within about twenty miles of New Cumberland, including Camp Hill, Mechanicsburg, Lemoyne, Harrisburg and Hershey, across Cumberland, Dauphin and York counties.", linkLabel: "Service area", href: "/service-areas/" },
+          { question: "What areas do you serve?", answer: "Towns within about thirty miles of New Cumberland, including Camp Hill, Mechanicsburg, Lemoyne, Harrisburg and Hershey, across Cumberland, Dauphin and York counties.", linkLabel: "Service area", href: "/service-areas/" },
         ]} />
       </Reveal>
     </Container>
@@ -257,7 +257,7 @@ const TOWNS = ["Camp Hill", "Mechanicsburg", "New Cumberland", "Lemoyne", "Harri
   <Section tone="light" tight>
     <Container>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,72px);align-items:baseline">
-        <Reveal><SectionHead eyebrow="Where we build" title="Paver patio installation across the Harrisburg area." /></Reveal>
+        <Reveal><SectionHead eyebrow="Where we build" title="Paver patio installation across the West Shore." /></Reveal>
         <Reveal delay={80}>
           <p style="font:var(--type-body);color:var(--text-secondary);line-height:1.9">{TOWNS.join(" · ")}</p>
           <a href="/service-areas/" class="link-underline" style="display:inline-block;margin-top:var(--space-5);font:var(--type-button);letter-spacing:var(--ls-button);text-transform:uppercase;color:var(--green-800);text-decoration:none">Full service area →</a>

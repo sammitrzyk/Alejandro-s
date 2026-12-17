@@ -83,7 +83,7 @@ const urgent = d.ctaStyle === "phone";
             {d.projects.map((p: any, i: number) => (
               <Reveal delay={i * 80}>
                 {p.image ? (
-                  <ProjectTile ratio={tileRatio} image={P + p.image} alt={p.alt} town={p.town} service={p.service} detail={p.detail} />
+                  <ProjectTile ratio={tileRatio} image={P + p.image} alt={p.alt} town={p.town} service={p.service} detail={p.detail} href={p.href} />
                 ) : (
                   <div style={`width:100%;max-width:420px;aspect-ratio:${tileRatio};background:var(--surface-sunken);border:1px dashed var(--border-strong);display:grid;place-items:center;padding:var(--space-8)`}>
                     <p style="font:var(--type-caption);color:var(--text-muted);text-align:center;max-width:28ch">{p.note || "[ADD PROJECT PHOTOGRAPHY]"}</p>

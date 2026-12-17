@@ -6,8 +6,8 @@
  "pages": {
   "home": {
    "path": "/",
-   "title": "Landscaping & Hardscaping in Harrisburg, PA | Alejandro's",
-   "description": "Paver patios, driveways, retaining walls, landscape installation and commercial grounds care from New Cumberland across the Harrisburg area. Request an estimate.",
+   "title": "Landscaping & Hardscaping in New Cumberland, PA | Alejandro's",
+   "description": "Local landscaping and hardscaping contractors based in New Cumberland, PA. Paver patios, retaining walls, walkways and landscape installation. Request a free estimate.",
    "crumbs": [
     [
      "Home",
@@ -18,8 +18,8 @@
   },
   "paver-patios": {
    "path": "/hardscaping/paver-patios/",
-   "title": "Paver Patio Installation in Harrisburg, PA | Alejandro's",
-   "description": "Paver patio design and installation for homes in Harrisburg and surrounding communities. Explore completed projects and request an estimate.",
+   "title": "Paver Patio Installation in New Cumberland, PA | Alejandro's",
+   "description": "Custom paver patio installation for homes in New Cumberland and surrounding West Shore communities. Explore completed patio projects and request a free estimate.",
    "crumbs": [
     [
      "Home",
@@ -34,8 +34,8 @@
   },
   "paver-driveways": {
    "path": "/hardscaping/paver-driveways/",
-   "title": "Paver Driveways in Harrisburg, PA | Alejandro's",
-   "description": "Paver driveway design and installation in the Harrisburg area. Explore material options, site preparation and completed work. Request an estimate.",
+   "title": "Paver Driveway Installation in New Cumberland, PA | Alejandro's",
+   "description": "Paver driveway design and installation in New Cumberland and surrounding communities. Explore material options, site preparation and completed work. Request a free estimate.",
    "crumbs": [
     [
      "Home",
@@ -50,8 +50,8 @@
   },
   "retaining-walls": {
    "path": "/hardscaping/retaining-walls/",
-   "title": "Retaining Walls in Harrisburg, PA | Alejandro's",
-   "description": "Retaining wall installation and replacement for slopes, patios and grade changes in the Harrisburg area. See completed walls and request an estimate.",
+   "title": "Retaining Wall Installation in New Cumberland, PA | Alejandro's",
+   "description": "Retaining wall installation for sloped yards, patios and grade changes in New Cumberland, Lower Allen Township and nearby communities. See completed wall projects and get an estimate.",
    "crumbs": [
     [
      "Home",
@@ -66,8 +66,8 @@
   },
   "walkways-steps": {
    "path": "/hardscaping/walkways/",
-   "title": "Paver Walkways & Steps in Harrisburg, PA | Alejandro's",
-   "description": "Paver walkway and entry step installation in the Harrisburg area. Explore options for connecting entrances, patios and outdoor spaces.",
+   "title": "Paver Walkway & Step Installation in New Cumberland, PA | Alejandro's",
+   "description": "Paver walkway and entry step installation in New Cumberland and surrounding communities. Explore options for connecting entrances, patios and outdoor spaces.",
    "crumbs": [
     [
      "Home",
@@ -78,12 +78,12 @@
      "/hardscaping/walkways/"
     ]
    ],
-   "ogImage": "og-paver-patios.jpg"
+   "ogImage": "og-home.jpg"
   },
   "fire-features-seat-walls": {
    "path": "/hardscaping/fire-features/",
-   "title": "Fire Pits & Seat Walls in Harrisburg, PA | Alejandro's",
-   "description": "Built-in fire pits, seat walls and integrated lighting planned with the patio around them, across the west shore and Harrisburg area.",
+   "title": "Fire Pit & Seat Wall Installation in New Cumberland, PA | Alejandro's",
+   "description": "Built-in fire pits, seat walls and integrated lighting planned with your patio in the New Cumberland area. See completed outdoor living projects and request a quote.",
    "crumbs": [
     [
      "Home",
@@ -98,8 +98,8 @@
   },
   "grading-drainage": {
    "path": "/hardscaping/drainage/",
-   "title": "Grading & Drainage in Harrisburg, PA | Alejandro's",
-   "description": "Grading and drainage work that moves water away from houses, patios and other outdoor spaces in the Harrisburg area. Request an estimate.",
+   "title": "Yard Grading & Drainage Installation in New Cumberland, PA | Alejandro's",
+   "description": "Dealing with standing water or a soggy yard? Explore grading and drainage solutions from Alejandro's Landscaping, serving New Cumberland and nearby communities.",
    "crumbs": [
     [
      "Home",
@@ -114,8 +114,8 @@
   },
   "landscape-installation": {
    "path": "/landscaping/installation/",
-   "title": "Landscape Installation in Harrisburg, PA | Alejandro's",
-   "description": "New planting beds, shrubs, edging, decorative stone and bed renovation for homes across the west shore and Harrisburg area. Request an estimate.",
+   "title": "Landscape Installation in New Cumberland, PA | Alejandro's",
+   "description": "Refresh a front or backyard with new planting beds, shrubs, edging and decorative stone. Alejandro's Landscaping serves New Cumberland and nearby communities.",
    "crumbs": [
     [
      "Home",
@@ -130,8 +130,8 @@
   },
   "mulch-bed-work": {
    "path": "/landscaping/mulch-beds/",
-   "title": "Mulch & Bed Work in Harrisburg, PA | Alejandro's",
-   "description": "Mulch installation, bed edging and landscape bed refreshes for homes and commercial properties in the Harrisburg area. Request an estimate.",
+   "title": "Mulch Installation & Landscape Bed Edging in New Cumberland, PA | Alejandro's",
+   "description": "Need fresh mulch or cleaner landscape beds? Alejandro's Landscaping provides mulch installation, edging and bed reshaping for homes and businesses near New Cumberland.",
    "crumbs": [
     [
      "Home",
@@ -146,8 +146,8 @@
   },
   "sod-installation": {
    "path": "/landscaping/sod-installation/",
-   "title": "Sod Installation in Harrisburg, PA | Alejandro's",
-   "description": "Sod installation and lawn preparation for properties in the Harrisburg area. Learn about site preparation, installation and aftercare.",
+   "title": "Sod Installation in New Cumberland, PA | Alejandro's",
+   "description": "Professional sod installation and lawn preparation for properties in New Cumberland and surrounding communities. Learn about site preparation and aftercare.",
    "crumbs": [
     [
      "Home",
@@ -162,8 +162,8 @@
   },
   "shrub-hedge-trimming": {
    "path": "/landscaping/trimming/",
-   "title": "Shrub & Hedge Trimming in Harrisburg, PA | Alejandro's",
-   "description": "Shrub and hedge trimming for homes and commercial properties in the Harrisburg area, including shaping and clearing overgrown walks and entrances.",
+   "title": "Shrub & Hedge Trimming in New Cumberland, PA | Alejandro's",
+   "description": "Shrub and hedge trimming for homes and commercial properties in New Cumberland and surrounding communities, including shaping and clearing overgrown walks and entrances.",
    "crumbs": [
     [
      "Home",
@@ -178,8 +178,8 @@
   },
   "yard-cleanups": {
    "path": "/landscaping/yard-cleanups/",
-   "title": "Spring & Fall Yard Cleanups in Harrisburg, PA | Alejandro's",
-   "description": "Spring and fall yard cleanups, leaf removal and landscape bed cleanup for properties in the Harrisburg area. Request an estimate.",
+   "title": "Spring & Fall Yard Cleanup Services in New Cumberland, PA | Alejandro's",
+   "description": "Schedule a spring or fall yard cleanup with Alejandro's Landscaping. Leaf removal and landscape bed cleanup for properties near New Cumberland, PA.",
    "crumbs": [
     [
      "Home",
@@ -194,8 +194,8 @@
   },
   "landscape-lighting": {
    "path": "/landscaping/landscape-lighting/",
-   "title": "Landscape Lighting in Harrisburg, PA | Alejandro's",
-   "description": "Landscape and hardscape lighting for steps, walls, patios and paths, installed across the west shore and Harrisburg area. Request an estimate.",
+   "title": "Landscape & Outdoor Lighting Installation in New Cumberland, PA | Alejandro's",
+   "description": "Add landscape and hardscape lighting to steps, walls, patios and paths. Alejandro's Landscaping installs lighting for properties near New Cumberland, PA.",
    "crumbs": [
     [
      "Home",
@@ -206,12 +206,12 @@
      "/landscaping/landscape-lighting/"
     ]
    ],
-   "ogImage": "og-paver-patios.jpg"
+   "ogImage": "og-home.jpg"
   },
   "christmas-light-installation": {
    "path": "/landscaping/christmas-light-installation/",
-   "title": "Christmas Light Installation in Harrisburg, PA | Alejandro's",
-   "description": "Christmas light installation for properties in the Harrisburg area. Contact Alejandro's Landscaping to discuss your display and seasonal availability.",
+   "title": "Christmas Light Installation in New Cumberland, PA | Alejandro's",
+   "description": "Christmas light installation for properties in New Cumberland and surrounding communities. Contact Alejandro's Landscaping to discuss your display and seasonal availability.",
    "crumbs": [
     [
      "Home",
@@ -222,13 +222,12 @@
      "/landscaping/christmas-light-installation/"
     ]
    ],
-   "ogImage": "og-home.jpg",
-   "noindex": true
+   "ogImage": "og-home.jpg"
   },
   "commercial-landscaping": {
    "path": "/commercial-landscaping/",
-   "title": "Commercial Landscaping Harrisburg PA | Alejandro's",
-   "description": "Commercial landscaping and grounds maintenance for businesses, offices and managed properties in Harrisburg, New Cumberland, Camp Hill, Mechanicsburg and surrounding Central PA communities.",
+   "title": "Commercial Landscaping & Grounds Maintenance | Alejandro's Landscaping",
+   "description": "Commercial landscaping and grounds maintenance for businesses, offices and managed properties based near New Cumberland, serving Harrisburg, Camp Hill, Mechanicsburg and Central PA. Request a commercial estimate.",
    "crumbs": [
     [
      "Home",
@@ -243,8 +242,8 @@
   },
   "snow-removal": {
    "path": "/commercial/snow-removal/",
-   "title": "Commercial Snow Removal Harrisburg PA | Alejandro's",
-   "description": "Commercial snow removal and ice management for offices, businesses and managed properties in Harrisburg and surrounding Central PA communities.",
+   "title": "Commercial Snow Removal & Ice Management | Alejandro's Landscaping",
+   "description": "Commercial snow removal and ice management for offices, businesses and managed properties based near New Cumberland, serving Harrisburg and Central PA. Request a commercial estimate.",
    "crumbs": [
     [
      "Home",
@@ -260,7 +259,7 @@
   "service-area": {
    "path": "/service-areas/",
    "title": "Service Areas Around New Cumberland & Harrisburg | Alejandro's",
-   "description": "Alejandro's Landscaping works within about 20 miles of New Cumberland, including Harrisburg, Camp Hill, Mechanicsburg and Hershey. Find your town.",
+   "description": "Alejandro's Landscaping works within about 30 miles of New Cumberland, including Harrisburg, Camp Hill, Mechanicsburg and Hershey. Find your town.",
    "crumbs": [
     [
      "Home",
@@ -287,7 +286,7 @@
      "/projects/"
     ]
    ],
-   "ogImage": "og-paver-patios.jpg"
+   "ogImage": "og-home.jpg"
   },
   "resources": {
    "path": "/resources/",

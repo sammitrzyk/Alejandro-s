@@ -1,0 +1,47 @@
+---
+/* Dedicated contact page — added so /contact and /contact/ (a previous-site URL that 404'd
+   after the migration) resolve to a real page rather than just the homepage #estimate anchor.
+   Preserves more of the URL's historical value than a redirect, and gives the same free-estimate
+   form a page of its own. */
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+import Section from "../../components/Section.astro";
+import Reveal from "../../components/Reveal.astro";
+import EstimateBand from "../../components/EstimateBand.astro";
+
+const title = "Contact Alejandro's Landscaping | New Cumberland, PA";
+const description = "Call (717) 736-6538 or request a free estimate online. Alejandro's Landscaping serves New Cumberland and the greater Harrisburg, PA area.";
+const path = "/contact/";
+const crumbs: [string, string][] = [["Home", "/"], ["Contact", path]];
+---
+<Base title={title} description={description} path={path} crumbs={crumbs}>
+  <Section tone="light">
+    <Container>
+      <Reveal>
+        <div style="display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-5)">
+          <span style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--green-700)">Get in touch</span>
+        </div>
+        <h1 style="font:var(--type-h1);letter-spacing:var(--ls-heading);max-width:16ch">Let's talk about your property.</h1>
+        <p style="font:var(--type-lead);color:var(--text-secondary);margin-top:var(--space-5);max-width:52ch">Call, email or send a few details below and we'll get back to you about a free estimate.</p>
+      </Reveal>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8);margin-top:var(--space-10)">
+        <Reveal style={{ borderTop: "1px solid var(--gold-500)", paddingTop: "var(--space-5)" }}>
+          <div style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--green-700);margin-bottom:var(--space-3)">Call</div>
+          <a href="tel:7177366538" style="font:var(--fw-light) 1.5rem/1 var(--font-display);color:var(--text-primary);text-decoration:none">(717) 736-6538</a>
+        </Reveal>
+        <Reveal delay={80} style={{ borderTop: "1px solid var(--gold-500)", paddingTop: "var(--space-5)" }}>
+          <div style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--green-700);margin-bottom:var(--space-3)">Email</div>
+          <a href="mailto:contact@alejandroslandscapes.com" style="font:var(--type-body);color:var(--text-primary);text-decoration:none">contact@alejandroslandscapes.com</a>
+        </Reveal>
+        <Reveal delay={160} style={{ borderTop: "1px solid var(--gold-500)", paddingTop: "var(--space-5)" }}>
+          <div style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--green-700);margin-bottom:var(--space-3)">Service area</div>
+          <p style="font:var(--type-body);color:var(--text-secondary);max-width:30ch">New Cumberland, PA and within about 30 miles, including the Harrisburg and Hershey areas.</p>
+        </Reveal>
+      </div>
+    </Container>
+  </Section>
+
+  <div id="estimate">
+    <EstimateBand title="Tell us what you're working with." intro="Send a photo of the property and what you'd like to change. We'll come out, walk it with you and give you a written estimate." />
+  </div>
+</Base>

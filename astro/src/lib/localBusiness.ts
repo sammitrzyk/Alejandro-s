@@ -5,6 +5,7 @@ export function localBusinessLd() {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": "https://alejandroslandscapes.com/#business",
     name: "Alejandro's Landscaping",
     telephone: "+1-717-736-6538",
     email: "contact@alejandroslandscapes.com",
@@ -12,7 +13,7 @@ export function localBusinessLd() {
     areaServed: {
       "@type": "GeoCircle",
       geoMidpoint: { "@type": "GeoCoordinates", name: "New Cumberland, PA" },
-      description: "Within approximately 20 miles of New Cumberland, PA, including Cumberland, Dauphin, York, Perry, Lancaster and Lebanon counties.",
+      description: "Within approximately 30 miles of New Cumberland, PA, including Cumberland, Dauphin, York, Perry, Lancaster and Lebanon counties.",
     },
   };
 }
