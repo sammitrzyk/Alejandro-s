@@ -31,6 +31,16 @@ from = "/hardscape"
 to = "/hardscaping/paver-patios/"
 status = 301
 
+[[redirects]]
+from = "/commercial"
+to = "/commercial-landscaping/"
+status = 301
+
+[[redirects]]
+from = "/gallery"
+to = "/projects/"
+status = 301
+
 [[headers]]
 for = "/*"
   [headers.values]

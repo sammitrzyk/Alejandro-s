@@ -29,18 +29,22 @@ const SERVICE_ROUTES = new Set([
   "fire-features-seat-walls", "grading-drainage", "landscape-installation",
   "mulch-bed-work", "sod-installation", "shrub-hedge-trimming", "yard-cleanups",
   "landscape-lighting", "commercial-landscaping", "snow-removal",
+  "christmas-light-installation",
 ]);
 const SITE = "https://alejandroslandscapes.com";
+/* Service name: the page title minus the " | Alejandro's[...]" brand suffix — the brand is
+   already identified via `provider`, so repeating it in `name`/`serviceType` is redundant. */
+const bareServiceName = (t: string) => t.replace(/\s*\|\s*Alejandro's[^|]*$/, "").trim();
 const serviceLd = route && SERVICE_ROUTES.has(route)
   ? JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${SITE}${seoPages.pages[route].path}#service`,
-      name: title ?? seoPages.pages[route].title,
-      serviceType: title ?? seoPages.pages[route].title,
+      name: bareServiceName(title ?? seoPages.pages[route].title),
+      serviceType: bareServiceName(title ?? seoPages.pages[route].title),
       description: description ?? seoPages.pages[route].description,
       provider: { "@id": `${SITE}/#business` },
-      areaServed: { "@type": "GeoCircle", geoMidpoint: { "@type": "GeoCoordinates", name: "New Cumberland, PA" } },
+      areaServed: localBusinessLd().areaServed,
       url: `${SITE}${seoPages.pages[route].path}`,
     })
   : null;
@@ -60,6 +64,5 @@ const serviceLd = route && SERVICE_ROUTES.has(route)
   <SiteFooter phone={PHONE} towns={footerTowns} logo="/logo.png" />
   <MobileCallBar phone={PHONE} estimateHref="/#estimate" client:load />
   <script src="../scripts/reveal.js"></script>
-  <script src="../scripts/hide-verify.js"></script>
 </body>
 </html>
