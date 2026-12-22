@@ -23,11 +23,11 @@ const phoneHref = `tel:${PHONE.replace(/\D/g, "")}`;
 const own = townProjects(t.town, PROJECT_STUDIES, PROJECT_CARDS);
 const work = own.length ? own : nearbyProjects(PROJECT_STUDIES);
 const title = t.title ?? `Landscaping & Hardscaping in ${t.town}, PA | Alejandro's`;
-const description = t.description ?? `Patios, walls, walkways, landscape installation and commercial grounds work in ${t.town}, PA by Alejandro's Landscaping, with completed local projects.`;
+const description = t.description ?? `Patios, walls, walkways, landscape installation and commercial grounds work in ${t.town}, PA by Alejandro's Landscapes, with completed local projects.`;
 const path = `/service-areas/${t.slug}/`;
 const crumbs: [string, string][] = [["Home", "/"], ["Service areas", "/service-areas/"], [t.town, path]];
 const faq = [
-  { question: `Does Alejandro's Landscaping serve ${t.town}?`, answer: `Yes. ${t.town} is inside our regular service area, which covers towns within about thirty miles of New Cumberland.`, linkLabel: null, href: null },
+  { question: `Does Alejandro's Landscapes serve ${t.town}?`, answer: `Yes. ${t.town} is inside our regular service area, which covers towns within about thirty miles of New Cumberland.`, linkLabel: null, href: null },
   { question: `What services are available in ${t.town}?`, answer: "The same landscaping, hardscaping and commercial services we offer across the area: patios, walls, walkways, driveways, landscape installation, bed work and trimming. Each is linked above.", linkLabel: null, href: null },
   { question: "Can landscaping and hardscaping be done as one project?", answer: "Yes. We build the patio or wall and do the beds and planting around it, so one crew handles the whole job.", linkLabel: null, href: null },
   { question: "How do I request an estimate?", answer: "Use the form below or call (717) 736-6538. Photos of the area and a rough size help us understand the job before we visit.", linkLabel: null, href: null },

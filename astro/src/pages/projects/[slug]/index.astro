@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { p } = Astro.props as { p: (typeof PROJECT_STUDIES)[number] };
 const P = "/photos/";
 const [bl, al] = p.beforeAfterLabels || ["Before", "After"];
-const title = `${p.title.replace(/\s*\[VERIFY[^\]]*\]/, "")} | Alejandro's Landscaping`;
+const title = `${p.title.replace(/\s*\[VERIFY[^\]]*\]/, "")} | Alejandro's Landscapes`;
 const crumbs: [string, string][] = [["Home", "/"], ["Projects", "/projects/"], [p.short, `/projects/${p.slug}/`]];
 const path = `/projects/${p.slug}/`;
 const beforeIsPlaceholder = /^\s*\[(VERIFY|ADD)[^\]]*\]\s*$/.test(p.before);

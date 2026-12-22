@@ -2,7 +2,7 @@
  "site": "https://alejandroslandscapes.com",
  "siteVerified": true,
  "ogBase": "/og/",
- "brand": "Alejandro's Landscaping",
+ "brand": "Alejandro's Landscapes",
  "pages": {
   "home": {
    "path": "/",
@@ -99,7 +99,7 @@
   "grading-drainage": {
    "path": "/hardscaping/drainage/",
    "title": "Yard Grading & Drainage Installation in New Cumberland, PA | Alejandro's",
-   "description": "Dealing with standing water or a soggy yard? Explore grading and drainage solutions from Alejandro's Landscaping, serving New Cumberland and nearby communities.",
+   "description": "Dealing with standing water or a soggy yard? Explore grading and drainage solutions from Alejandro's Landscapes, serving New Cumberland and nearby communities.",
    "crumbs": [
     [
      "Home",
@@ -115,7 +115,7 @@
   "landscape-installation": {
    "path": "/landscaping/installation/",
    "title": "Landscape Installation in New Cumberland, PA | Alejandro's",
-   "description": "Refresh a front or backyard with new planting beds, shrubs, edging and decorative stone. Alejandro's Landscaping serves New Cumberland and nearby communities.",
+   "description": "Refresh a front or backyard with new planting beds, shrubs, edging and decorative stone. Alejandro's Landscapes serves New Cumberland and nearby communities.",
    "crumbs": [
     [
      "Home",
@@ -131,7 +131,7 @@
   "mulch-bed-work": {
    "path": "/landscaping/mulch-beds/",
    "title": "Mulch Installation & Landscape Bed Edging in New Cumberland, PA | Alejandro's",
-   "description": "Need fresh mulch or cleaner landscape beds? Alejandro's Landscaping provides mulch installation, edging and bed reshaping for homes and businesses near New Cumberland.",
+   "description": "Need fresh mulch or cleaner landscape beds? Alejandro's Landscapes provides mulch installation, edging and bed reshaping for homes and businesses near New Cumberland.",
    "crumbs": [
     [
      "Home",
@@ -179,7 +179,7 @@
   "yard-cleanups": {
    "path": "/landscaping/yard-cleanups/",
    "title": "Spring & Fall Yard Cleanup Services in New Cumberland, PA | Alejandro's",
-   "description": "Schedule a spring or fall yard cleanup with Alejandro's Landscaping. Leaf removal and landscape bed cleanup for properties near New Cumberland, PA.",
+   "description": "Schedule a spring or fall yard cleanup with Alejandro's Landscapes. Leaf removal and landscape bed cleanup for properties near New Cumberland, PA.",
    "crumbs": [
     [
      "Home",
@@ -195,7 +195,7 @@
   "landscape-lighting": {
    "path": "/landscaping/landscape-lighting/",
    "title": "Landscape & Outdoor Lighting Installation in New Cumberland, PA | Alejandro's",
-   "description": "Add landscape and hardscape lighting to steps, walls, patios and paths. Alejandro's Landscaping installs lighting for properties near New Cumberland, PA.",
+   "description": "Add landscape and hardscape lighting to steps, walls, patios and paths. Alejandro's Landscapes installs lighting for properties near New Cumberland, PA.",
    "crumbs": [
     [
      "Home",
@@ -211,7 +211,7 @@
   "christmas-light-installation": {
    "path": "/landscaping/christmas-light-installation/",
    "title": "Christmas Light Installation in New Cumberland, PA | Alejandro's",
-   "description": "Christmas light installation for properties in New Cumberland and surrounding communities. Contact Alejandro's Landscaping to discuss your display and seasonal availability.",
+   "description": "Christmas light installation for properties in New Cumberland and surrounding communities. Contact Alejandro's Landscapes to discuss your display and seasonal availability.",
    "crumbs": [
     [
      "Home",
@@ -226,7 +226,7 @@
   },
   "commercial-landscaping": {
    "path": "/commercial-landscaping/",
-   "title": "Commercial Landscaping & Grounds Maintenance | Alejandro's Landscaping",
+   "title": "Commercial Landscaping & Grounds Maintenance | Alejandro's Landscapes",
    "description": "Commercial landscaping and grounds maintenance for businesses, offices and managed properties based near New Cumberland, serving Harrisburg, Camp Hill, Mechanicsburg and Central PA. Request a commercial estimate.",
    "crumbs": [
     [
@@ -242,7 +242,7 @@
   },
   "snow-removal": {
    "path": "/commercial/snow-removal/",
-   "title": "Commercial Snow Removal & Ice Management | Alejandro's Landscaping",
+   "title": "Commercial Snow Removal & Ice Management | Alejandro's Landscapes",
    "description": "Commercial snow removal and ice management for offices, businesses and managed properties based near New Cumberland, serving Harrisburg and Central PA. Request a commercial estimate.",
    "crumbs": [
     [
@@ -259,7 +259,7 @@
   "service-area": {
    "path": "/service-areas/",
    "title": "Service Areas Around New Cumberland & Harrisburg | Alejandro's",
-   "description": "Alejandro's Landscaping works within about 30 miles of New Cumberland, including Harrisburg, Camp Hill, Mechanicsburg and Hershey. Find your town.",
+   "description": "Alejandro's Landscapes works within about 30 miles of New Cumberland, including Harrisburg, Camp Hill, Mechanicsburg and Hershey. Find your town.",
    "crumbs": [
     [
      "Home",
@@ -274,8 +274,8 @@
   },
   "projects": {
    "path": "/projects/",
-   "title": "Landscaping & Hardscaping Projects in Central PA | Alejandro's Landscaping",
-   "description": "Completed paver driveways, patios, walkways, retaining walls, landscaping and commercial grounds by Alejandro's Landscaping in New Cumberland and across Central Pennsylvania.",
+   "title": "Landscaping & Hardscaping Projects in Central PA | Alejandro's Landscapes",
+   "description": "Completed paver driveways, patios, walkways, retaining walls, landscaping and commercial grounds by Alejandro's Landscapes in New Cumberland and across Central Pennsylvania.",
    "crumbs": [
     [
      "Home",
@@ -291,7 +291,7 @@
   "resources": {
    "path": "/resources/",
    "title": "Landscaping & Hardscaping Resources | Alejandro's",
-   "description": "Answers to common landscaping and hardscaping questions, completed projects and service-area information from Alejandro's Landscaping in Central Pennsylvania.",
+   "description": "Answers to common landscaping and hardscaping questions, completed projects and service-area information from Alejandro's Landscapes in Central Pennsylvania.",
    "crumbs": [
     [
      "Home",
@@ -306,8 +306,8 @@
   },
   "faqs": {
    "path": "/resources/faqs/",
-   "title": "Landscaping & Hardscaping FAQs | Alejandro's Landscaping",
-   "description": "Answers to common questions about estimates, patios, walls, drainage and landscaping from Alejandro's Landscaping in New Cumberland, PA.",
+   "title": "Landscaping & Hardscaping FAQs | Alejandro's Landscapes",
+   "description": "Answers to common questions about estimates, patios, walls, drainage and landscaping from Alejandro's Landscapes in New Cumberland, PA.",
    "crumbs": [
     [
      "Home",
@@ -326,8 +326,8 @@
   },
   "about": {
    "path": "/about/",
-   "title": "About Alejandro's Landscaping | New Cumberland, PA",
-   "description": "Alejandro's Landscaping is a New Cumberland-based landscaping and hardscaping company serving properties across Central Pennsylvania. Meet the people and see the work.",
+   "title": "About Alejandro's Landscapes | New Cumberland, PA",
+   "description": "Alejandro's Landscapes is a New Cumberland-based landscaping and hardscaping company serving properties across Central Pennsylvania. Meet the people and see the work.",
    "crumbs": [
     [
      "Home",
