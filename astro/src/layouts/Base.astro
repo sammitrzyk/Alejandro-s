@@ -4,6 +4,7 @@ import SiteHeader from "../islands/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.astro";
 import MobileCallBar from "../islands/MobileCallBar.jsx";
 import { localBusinessLd } from "../lib/localBusiness";
+import { BUSINESS } from "../data/business";
 import seoPages from "../data/seo-pages.json";
 import "../styles/global.css";
 
@@ -20,7 +21,7 @@ interface Props {
   footerTowns?: string[];
 }
 const { route, title, description, path, crumbs, ogImage, noindex, headerOverlay = false, headerActive, footerTowns = [] } = Astro.props;
-const PHONE = "(717) 736-6538";
+const PHONE = BUSINESS.phoneDisplay;
 const ld = JSON.stringify(localBusinessLd());
 
 /* Service entities: one per principal service page, referencing the single business @id. */
@@ -31,7 +32,7 @@ const SERVICE_ROUTES = new Set([
   "landscape-lighting", "commercial-landscaping", "snow-removal",
   "christmas-light-installation",
 ]);
-const SITE = "https://alejandroslandscapes.com";
+const SITE = BUSINESS.url;
 /* Service name: the page title minus the " | Alejandro's[...]" brand suffix — the brand is
    already identified via `provider`, so repeating it in `name`/`serviceType` is redundant. */
 const bareServiceName = (t: string) => t.replace(/\s*\|\s*Alejandro's[^|]*$/, "").trim();
@@ -43,7 +44,7 @@ const serviceLd = route && SERVICE_ROUTES.has(route)
       name: bareServiceName(title ?? seoPages.pages[route].title),
       serviceType: bareServiceName(title ?? seoPages.pages[route].title),
       description: description ?? seoPages.pages[route].description,
-      provider: { "@id": `${SITE}/#business` },
+      provider: { "@id": BUSINESS.entityId },
       areaServed: localBusinessLd().areaServed,
       url: `${SITE}${seoPages.pages[route].path}`,
     })

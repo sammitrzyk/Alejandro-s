@@ -14,9 +14,10 @@ import SectionHead from "../components/SectionHead.astro";
 import ProjectTile from "../components/ProjectTile.astro";
 import TownEntry from "../components/TownEntry.astro";
 import EstimateBand from "../components/EstimateBand.astro";
+import { BUSINESS } from "../data/business";
 
 const P = "/photos/";
-const PHONE = "(717) 736-6538";
+const PHONE = BUSINESS.phoneDisplay;
 const phoneHref = `tel:${PHONE.replace(/\D/g, "")}`;
 
 const VIGNETTES = [
@@ -31,18 +32,18 @@ const FOOTER_TOWNS = ["New Cumberland", "Lemoyne", "Wormleysburg", "Camp Hill", 
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://alejandroslandscapes.com/#website",
-    name: "Alejandro's Landscaping",
-    url: "https://alejandroslandscapes.com",
-    publisher: { "@id": "https://alejandroslandscapes.com/#business" },
+    "@id": BUSINESS.websiteEntityId,
+    name: BUSINESS.name,
+    url: BUSINESS.url,
+    publisher: { "@id": BUSINESS.entityId },
     inLanguage: "en-US",
   })} />
   <Hero
     image={P + "patio-raised-wall-dusk.jpg"}
     alt="Raised paver patio on a block retaining wall with lit steps beside a house at dusk"
-    eyebrow="Alejandro's Landscaping · New Cumberland, PA"
+    eyebrow="Alejandro's Landscapes · New Cumberland, PA"
     title="Landscaping & hardscaping in New Cumberland, PA."
-    lede="Alejandro's Landscaping installs paver patios, retaining walls, walkways and full landscapes for homeowners and businesses based in New Cumberland and across the West Shore, Harrisburg and Hershey areas."
+    lede="Alejandro's Landscapes installs paver patios, retaining walls, walkways and full landscapes for homeowners and businesses based in New Cumberland and across the West Shore, Harrisburg and Hershey areas."
     credit="Raised patio, block wall and lit steps">
     <Button slot="primary" variant="solidLight" size="lg" href="#estimate">Request an estimate</Button>
     <Button slot="secondary" variant="inverse" size="lg" href={phoneHref}><Icon name="phone" size={16} />{PHONE}</Button>
