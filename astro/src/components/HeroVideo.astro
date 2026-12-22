@@ -1,0 +1,93 @@
+---
+import Container from "./Container.astro";
+import Eyebrow from "./Eyebrow.astro";
+interface Props {
+  mp4: string; webm?: string; poster: string; alt: string;
+  eyebrow: string; title: string; lede: string; credit?: string; height?: string;
+}
+const { mp4, webm, poster, alt, eyebrow, title, lede, credit, height = "min(92vh,860px)" } = Astro.props;
+---
+<div class="hero-video" style={`position:relative;min-height:${height};display:flex;align-items:flex-end;overflow:hidden;background:var(--green-950)`}>
+  <video class="hero-video__media" autoplay muted loop playsinline preload="none" poster={poster} aria-label={alt}
+    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%">
+    {webm && <source src={webm} type="video/webm" />}
+    <source src={mp4} type="video/mp4" />
+  </video>
+  <div style="position:absolute;inset:0;background:var(--scrim-hero)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,36,22,.55) 0%,rgba(10,36,22,0) 32%)"></div>
+  <Container style={{ position: "relative", width: "100%", paddingBottom: "clamp(56px,7vw,104px)", paddingTop: "180px" }}>
+    <Eyebrow tone="inverse" rule style={{ marginBottom: "var(--space-8)" }}>{eyebrow}</Eyebrow>
+    <h1 style="font:var(--type-display);letter-spacing:var(--ls-display);color:#fff;max-width:15ch;text-wrap:balance;margin-bottom:var(--space-8)">{title}</h1>
+    <p style="font:var(--type-lead);color:rgba(255,255,255,.9);max-width:48ch;margin-bottom:var(--space-10);text-wrap:pretty">{lede}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center">
+      <slot name="primary" /><slot name="secondary" />
+      <button type="button" class="hero-video__toggle" aria-label="Pause background video" aria-pressed="false">
+        <svg class="hero-video__icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+        <svg class="hero-video__icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><polygon points="6,4 20,12 6,20" /></svg>
+      </button>
+    </div>
+  </Container>
+  {credit && <span style="position:absolute;right:var(--gutter);bottom:var(--space-6);font:var(--type-caption);color:rgba(255,255,255,.6);text-align:right;max-width:30ch">{credit}</span>}
+</div>
+
+<style>
+  .hero-video__toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.4); background: rgba(10,36,22,.35);
+    color: #fff; cursor: pointer; flex: 0 0 auto;
+  }
+  .hero-video__toggle:hover { border-color: rgba(255,255,255,.7); }
+  .hero-video__toggle:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video__media { display: none; }
+    .hero-video { background-image: var(--hero-reduced-motion-poster, none); background-size: cover; background-position: 62% 38%; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".hero-video").forEach((wrap) => {
+    const video = wrap.querySelector("video");
+    const toggle = wrap.querySelector(".hero-video__toggle");
+    if (!video || !toggle) return;
+    const iconPause = toggle.querySelector(".hero-video__icon-pause");
+    const iconPlay = toggle.querySelector(".hero-video__icon-play");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = "connection" in navigator && navigator.connection && navigator.connection.saveData;
+
+    if (reduced || saveData) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      toggle.setAttribute("aria-pressed", "false");
+      iconPause.style.display = "none";
+      iconPlay.style.display = "block";
+    } else {
+      video.setAttribute("preload", "auto");
+      video.play().catch(() => {});
+    }
+
+    toggle.addEventListener("click", () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+        toggle.setAttribute("aria-label", "Pause background video");
+        toggle.setAttribute("aria-pressed", "false");
+        iconPause.style.display = "block";
+        iconPlay.style.display = "none";
+      } else {
+        video.pause();
+        toggle.setAttribute("aria-label", "Play background video");
+        toggle.setAttribute("aria-pressed", "true");
+        iconPause.style.display = "none";
+        iconPlay.style.display = "block";
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) { video.pause(); }
+        else if (toggle.getAttribute("aria-pressed") === "false" && !reduced && !saveData) { video.play().catch(() => {}); }
+      }, { threshold: 0.15 });
+      io.observe(wrap);
+    }
+  });
+</script>

@@ -86,6 +86,7 @@ export const TOWN_SERVICES = [
   ["Retaining walls", "/hardscaping/retaining-walls/", "Walls that hold a slope or support a patio or walkway."],
   ["Walkways & steps", "/hardscaping/walkways/", "Front walks and entry steps built on a compacted stone base."],
   ["Paver driveways", "/hardscaping/paver-driveways/", "Paver driveways and parking areas with matching walks."],
+  ["Tree removal", "/landscaping/tree-removal/", "Tree removal and trimming for dead, damaged or unwanted trees."],
   ["Landscape installation", "/landscaping/installation/", "New beds, shrubs, decorative stone and edging."],
   ["Mulch & bed work", "/landscaping/mulch-beds/", "Re-cutting bed edges and refreshing mulch."],
   ["Shrub & hedge trimming", "/landscaping/trimming/", "Shaping shrubs and hedges, and dealing with overgrown ones."],

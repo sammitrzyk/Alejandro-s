@@ -7,7 +7,7 @@ const PROJECTS = ["Paver patio", "Retaining wall", "Walkway or steps", "Fire fea
    visitor sees the confirmation inline instead of a redirect. Netlify matches on form name
    + the hidden form-name field; notification recipient (contact@alejandroslandscapes.com) is
    configured in the Netlify dashboard under Forms > Notifications, not in code. */
-export default function EstimateForm({ tone = "light", projects = PROJECTS }) {
+export default function EstimateForm({ tone = "light", projects = PROJECTS, source }) {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(false);
   const inverse = tone === "dark";
@@ -40,6 +40,7 @@ export default function EstimateForm({ tone = "light", projects = PROJECTS }) {
   return (
     <form name="estimate" method="POST" netlify="true" netlify-honeypot="bot-field" onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: "var(--space-5)" }}>
       <input type="hidden" name="form-name" value="estimate" />
+      {source && <input type="hidden" name="page" value={source} />}
       <p style={{ display: "none" }}><label>Don't fill this out: <input name="bot-field" /></label></p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: "var(--space-5)" }}>
         <FieldEl label="Name" name="name" required tone={tone} />
