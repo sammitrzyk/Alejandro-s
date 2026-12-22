@@ -86,7 +86,7 @@ const FOOTER_TOWNS = ["New Cumberland", "Lemoyne", "Wormleysburg", "Camp Hill", 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gap-grid)">
         <Reveal style={{ gridColumn: "span 2", minWidth: 0 }}>
           <ProjectTile size="lg" ratio="16/9" image={P + "firepit-seatwall-night.jpg"} alt="Lit seat wall and gas firepit at night"
-            town="Central PA" service="Seat wall, firepit & lighting" detail="Wall lighting set into the course below the cap, so the light washes the stone instead of glaring at the seat." href="/hardscaping/fire-features/" />
+            town="Mechanicsburg, PA" service="Seat wall, firepit & lighting" detail="Wall lighting set into the course below the cap, so the light washes the stone instead of glaring at the seat." href="/hardscaping/fire-features/" />
         </Reveal>
         <Reveal delay={80}>
           <ProjectTile image={P + "patio-pergola-mulch.jpg"} alt="Patio with pergola and fresh beds" town="Central PA" service="Patio, pergola pad & beds" detail="Slab, beds and lawn regraded in one pass." href="/hardscaping/paver-patios/" />
@@ -95,7 +95,7 @@ const FOOTER_TOWNS = ["New Cumberland", "Lemoyne", "Wormleysburg", "Camp Hill", 
           <ProjectTile image={P + "patio-pool-pavers.jpg"} alt="Paver patio around a pool" town="Central PA" service="Pool surround" detail="Three-piece modular pattern, soldier-course border cut to the pool radius." href="/hardscaping/paver-patios/" />
         </Reveal>
         <Reveal delay={240}>
-          <ProjectTile image={P + "residential-lawn-beds.jpg"} alt="Striped lawn and planting beds beside a house" town="Central PA" service="Lawn & bed maintenance" detail="Cut lines re-edged each visit." href="/landscaping/mulch-beds/" />
+          <ProjectTile image={P + "residential-lawn-beds.jpg"} alt="Striped lawn and planting beds beside a house" town="Mechanicsburg, PA" service="Lawn & bed maintenance" detail="Cut lines re-edged each visit." href="/landscaping/mulch-beds/" />
         </Reveal>
       </div>
     </Container>
@@ -105,9 +105,12 @@ const FOOTER_TOWNS = ["New Cumberland", "Lemoyne", "Wormleysburg", "Camp Hill", 
   <Section tone="light">
     <Container>
       <Reveal>
-        <SectionHead eyebrow="Where we work" title="Landscaping across the West Shore." intro="New Cumberland, Camp Hill, Mechanicsburg, Lower Allen Township, Harrisburg, Hershey and surrounding communities.">
+        <SectionHead eyebrow="Where we work" title="Landscaping across the West Shore.">
           <Button slot="action" variant="outline" href="/service-areas/">Full service area</Button>
         </SectionHead>
+        <p style="font:var(--type-lead);color:var(--text-secondary);max-width:var(--measure-lead);text-wrap:pretty;margin-top:calc(-1 * var(--space-4))">
+          <a href="/service-areas/new-cumberland-pa/">New Cumberland</a>, <a href="/service-areas/camp-hill-pa/">Camp Hill</a>, <a href="/service-areas/mechanicsburg-pa/">Mechanicsburg</a>, <a href="/service-areas/lower-allen-township-pa/">Lower Allen Township</a>, <a href="/service-areas/harrisburg-pa/">Harrisburg</a>, <a href="/service-areas/hershey-pa/">Hershey</a> and surrounding communities.
+        </p>
       </Reveal>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(24px,3vw,48px);margin-top:var(--space-16)">
         <Reveal><TownEntry town="Camp Hill" county="Cumberland County" distance="3 mi" image={P + "landscape-azaleas-flagstone-edge.jpg"} alt="Azaleas in a mulched bed behind a flagstone edge" notes="" href="/service-areas/camp-hill-pa/" /></Reveal>

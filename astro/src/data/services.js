@@ -15,7 +15,7 @@ export const SERVICES = {
     heroCredit: "Seat wall, firepit and integrated wall lighting",
     projectsEyebrow: "Recent fire features", projectsTitle: "See what changes the yard.",
     projects: [
-      { image: "firepit-seatwall-night.jpg", alt: "Seat wall and firepit at night", town: "Central PA", service: "Firepit & curved seat wall", detail: "Wall lighting set into the course below the cap, so the light washes the stone instead of glaring at the seat." },
+      { image: "firepit-seatwall-night.jpg", alt: "Seat wall and firepit at night", town: "Mechanicsburg, PA", service: "Firepit & curved seat wall", detail: "Wall lighting set into the course below the cap, so the light washes the stone instead of glaring at the seat." },
       { image: "hero-firepit-wall-night.jpg", alt: "Lit wall and firepit", town: "Central PA", service: "Fire feature & wall lighting", href: "/landscaping/landscape-lighting/" },
       { image: "firepit-gas-ring-night.jpg", alt: "Gas fire pit with a stone cap and glass media burning at night on a paver patio, with stone pillars behind", town: "Central PA", service: "Gas fire pit & pillars" },
     ],
@@ -96,7 +96,7 @@ export const SERVICES = {
     projectsEyebrow: "Recent lighting", projectsTitle: "See what changes the yard.",
     projects: [
       { image: "hero-firepit-wall-night.jpg", alt: "Wall lighting washing the face of a retaining wall", town: "Central PA", service: "Wall & fire feature lighting", detail: "Fixtures set into the course below the cap, so the light washes the stone instead of glaring at seated people." },
-      { image: "firepit-seatwall-night.jpg", alt: "Lit seat wall curving around a firepit", town: "Central PA", service: "Seat wall lighting", href: "/hardscaping/fire-features/" },
+      { image: "firepit-seatwall-night.jpg", alt: "Lit seat wall curving around a firepit", town: "Mechanicsburg, PA", service: "Seat wall lighting", href: "/hardscaping/fire-features/" },
     ],
     convertImage: "lighting-hero-steps.jpg", convertImagePos: "55% 60%",
     convertTitle: "Patio you never sit on after eight?",

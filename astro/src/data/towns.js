@@ -23,7 +23,7 @@ export const TOWNS_DATA = [
     title: "Landscaping & Hardscaping in Lower Allen Township, PA | Alejandro's",
     description: "Patios, walls, walkways, landscape installation and commercial grounds work in Lower Allen Township, PA by Alejandro's Landscapes, bordering our New Cumberland base.",
     intro: "Alejandro's Landscapes does landscaping, hardscaping and commercial grounds work in Lower Allen Township, which borders our base in New Cumberland.",
-    note: "We haven't published a completed project in Lower Allen Township yet. Here's recent work from nearby towns, labelled with where it was done.",
+    note: "Explore recent landscaping and hardscaping projects completed in nearby West Shore communities, each labelled with where it was actually done.",
     hero: "patio-pool-pavers.jpg", heroAlt: "Paver pool patio built by Alejandro's Landscapes",
     extraFaq: { question: "Is Lower Allen Township the same as Upper Allen Township?", answer: "No — they're separate municipalities. Lower Allen Township is the community bordering our base in New Cumberland; Upper Allen Township is a separate township further south, near Mechanicsburg. Both are within our regular service area.", linkLabel: null, href: null } },
 ];
@@ -77,7 +77,7 @@ Object.entries(TOWN_COUNTY).forEach(([county, towns]) => towns.forEach((town) =>
     slug, town, county, hero, heroAlt, generic: true,
     description: variant(town, county, DISTANCE_PHRASE[ring]),
     intro: `Alejandro's Landscapes does landscaping, hardscaping and commercial grounds work in ${town}, ${where} our base in New Cumberland.`,
-    note: `We haven't published a completed project in ${town} yet. Here's recent work from nearby towns, labelled with where it was done.`,
+    note: `Explore recent landscaping and hardscaping projects completed in nearby ${county} communities, each labelled with where it was actually done.`,
   });
 }));
 
