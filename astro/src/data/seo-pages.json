@@ -176,6 +176,22 @@
    ],
    "ogImage": "og-home.jpg"
   },
+  "tree-removal": {
+   "path": "/landscaping/tree-removal/",
+   "title": "Tree Removal & Trimming in New Cumberland, PA | Alejandro's",
+   "description": "Tree removal and trimming in New Cumberland, Mechanicsburg, Camp Hill and the Harrisburg area. Request a free estimate from Alejandro's Landscapes.",
+   "crumbs": [
+    [
+     "Home",
+     "/"
+    ],
+    [
+     "Tree removal",
+     "/landscaping/tree-removal/"
+    ]
+   ],
+   "ogImage": "og-tree-removal.jpg"
+  },
   "yard-cleanups": {
    "path": "/landscaping/yard-cleanups/",
    "title": "Spring & Fall Yard Cleanup Services in New Cumberland, PA | Alejandro's",

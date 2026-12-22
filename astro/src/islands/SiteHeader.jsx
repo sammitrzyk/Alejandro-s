@@ -17,6 +17,7 @@ const menus = {
     ["Landscape installation", "/landscaping/installation/"],
     ["Mulch & bed work", "/landscaping/mulch-beds/"],
     ["Sod installation", "/landscaping/sod-installation/"],
+    ["Tree removal", "/landscaping/tree-removal/"],
     ["Shrub & hedge trimming", "/landscaping/trimming/"],
     ["Spring & fall cleanups", "/landscaping/yard-cleanups/"],
     ["Landscape lighting", "/landscaping/landscape-lighting/"],
