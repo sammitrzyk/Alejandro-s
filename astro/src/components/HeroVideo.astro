@@ -8,7 +8,7 @@ interface Props {
 const { mp4, webm, poster, alt, eyebrow, title, lede, credit, height = "min(92vh,860px)" } = Astro.props;
 ---
 <div class="hero-video" style={`position:relative;min-height:${height};display:flex;align-items:flex-end;overflow:hidden;background:var(--green-950)`}>
-  <video class="hero-video__media" autoplay muted loop playsinline preload="none" poster={poster} aria-label={alt}
+  <video class="hero-video__media" autoplay loop playsinline preload="none" poster={poster} aria-label={alt}
     style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%">
     {webm && <source src={webm} type="video/webm" />}
     <source src={mp4} type="video/mp4" />
@@ -24,6 +24,10 @@ const { mp4, webm, poster, alt, eyebrow, title, lede, credit, height = "min(92vh
       <button type="button" class="hero-video__toggle" aria-label="Pause background video" aria-pressed="false">
         <svg class="hero-video__icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
         <svg class="hero-video__icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><polygon points="6,4 20,12 6,20" /></svg>
+      </button>
+      <button type="button" class="hero-video__toggle hero-video__mute" aria-label="Turn sound on" aria-pressed="false" style="display:none">
+        <svg class="hero-video__icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="currentColor" stroke="none" /><line x1="16" y1="9" x2="21" y2="14" /><line x1="21" y1="9" x2="16" y2="14" /></svg>
+        <svg class="hero-video__icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><polygon points="4,9 8,9 13,5 13,19 8,15 4,15" fill="currentColor" stroke="none" /><path d="M16 8a5 5 0 0 1 0 8" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>
       </button>
     </div>
   </Container>
@@ -48,22 +52,49 @@ const { mp4, webm, poster, alt, eyebrow, title, lede, credit, height = "min(92vh
 <script>
   document.querySelectorAll(".hero-video").forEach((wrap) => {
     const video = wrap.querySelector("video");
-    const toggle = wrap.querySelector(".hero-video__toggle");
-    if (!video || !toggle) return;
+    const toggle = wrap.querySelector(".hero-video__toggle:not(.hero-video__mute)");
+    const muteBtn = wrap.querySelector(".hero-video__mute");
+    if (!video || !toggle || !muteBtn) return;
     const iconPause = toggle.querySelector(".hero-video__icon-pause");
     const iconPlay = toggle.querySelector(".hero-video__icon-play");
+    const iconMuted = muteBtn.querySelector(".hero-video__icon-muted");
+    const iconUnmuted = muteBtn.querySelector(".hero-video__icon-unmuted");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = "connection" in navigator && navigator.connection && navigator.connection.saveData;
 
+    const showMuted = () => {
+      muteBtn.style.display = "inline-flex";
+      muteBtn.setAttribute("aria-label", "Turn sound on");
+      muteBtn.setAttribute("aria-pressed", "false");
+      iconMuted.style.display = "block";
+      iconUnmuted.style.display = "none";
+    };
+    const showUnmuted = () => {
+      muteBtn.style.display = "inline-flex";
+      muteBtn.setAttribute("aria-label", "Mute sound");
+      muteBtn.setAttribute("aria-pressed", "true");
+      iconMuted.style.display = "none";
+      iconUnmuted.style.display = "block";
+    };
+
     if (reduced || saveData) {
+      video.muted = true;
       video.removeAttribute("autoplay");
       video.pause();
       toggle.setAttribute("aria-pressed", "false");
       iconPause.style.display = "none";
       iconPlay.style.display = "block";
+      showMuted();
     } else {
       video.setAttribute("preload", "auto");
-      video.play().catch(() => {});
+      // Try unmuted autoplay first; browsers that block it reject the play() promise,
+      // in which case we fall back to muted autoplay with a visible unmute control.
+      video.muted = false;
+      video.play().then(showUnmuted).catch(() => {
+        video.muted = true;
+        showMuted();
+        video.play().catch(() => {});
+      });
     }
 
     toggle.addEventListener("click", () => {
@@ -79,6 +110,16 @@ const { mp4, webm, poster, alt, eyebrow, title, lede, credit, height = "min(92vh
         toggle.setAttribute("aria-pressed", "true");
         iconPause.style.display = "none";
         iconPlay.style.display = "block";
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      if (video.muted) {
+        video.muted = false;
+        showUnmuted();
+      } else {
+        video.muted = true;
+        showMuted();
       }
     });
 
