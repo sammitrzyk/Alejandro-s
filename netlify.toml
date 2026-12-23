@@ -6,6 +6,22 @@ command = "npm run build"
 [build.environment]
 NODE_VERSION = "20"
 
+# Collapse the www host straight to the canonical apex in a single hop.
+# Without these, Netlify's own domain-alias handling first upgrades the
+# protocol on the www host (http://www -> https://www), then redirects to
+# the apex (https://www -> https://), a 2-hop chain for any http://www link.
+[[redirects]]
+from = "http://www.alejandroslandscapes.com/*"
+to = "https://alejandroslandscapes.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "https://www.alejandroslandscapes.com/*"
+to = "https://alejandroslandscapes.com/:splat"
+status = 301
+force = true
+
 [[redirects]]
 from = "/hardscaping"
 to = "/hardscaping/paver-patios/"
