@@ -55,7 +55,19 @@ const RELATED: [string, string, string][] = [
   ["Fire features & seat walls", "/hardscaping/fire-features/", "Built into the patio on the same excavation."],
   ["Grading & drainage", "/hardscaping/drainage/", "When water already stands where the patio is going."],
 ];
-const TOWNS = ["New Cumberland", "Camp Hill", "Mechanicsburg", "Lemoyne", "Harrisburg", "Enola", "Hershey", "Hummelstown", "Dillsburg", "Elizabethtown"];
+const TOWNS: [string, string][] = [
+  ["New Cumberland", "/service-areas/new-cumberland-pa/"],
+  ["Lower Allen Township", "/service-areas/lower-allen-township-pa/"],
+  ["Camp Hill", "/service-areas/camp-hill-pa/"],
+  ["Mechanicsburg", "/service-areas/mechanicsburg-pa/"],
+  ["Lemoyne", "/service-areas/lemoyne-pa/"],
+  ["Harrisburg", "/service-areas/harrisburg-pa/"],
+  ["Enola", "/service-areas/enola-pa/"],
+  ["Hershey", "/service-areas/hershey-pa/"],
+  ["Hummelstown", "/service-areas/hummelstown-pa/"],
+  ["Dillsburg", "/service-areas/dillsburg-pa/"],
+  ["Elizabethtown", "/service-areas/elizabethtown-pa/"],
+];
 ---
 <Base route="paver-patios" headerOverlay headerActive="Hardscaping">
   <Hero height="min(78vh,700px)" image={P + "patio-raised-wall-dusk.jpg"}
@@ -259,7 +271,14 @@ const TOWNS = ["New Cumberland", "Camp Hill", "Mechanicsburg", "Lemoyne", "Harri
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,72px);align-items:baseline">
         <Reveal><SectionHead eyebrow="Where we build" title="Paver patio installation across the West Shore." /></Reveal>
         <Reveal delay={80}>
-          <p style="font:var(--type-body);color:var(--text-secondary);line-height:1.9">{TOWNS.join(" · ")}</p>
+          <p style="font:var(--type-body);color:var(--text-secondary);line-height:1.9">
+            {TOWNS.map(([name, href], i) => (
+              <>
+                <a href={href} class="link-underline" style="color:inherit">{name}</a>
+                {i < TOWNS.length - 1 ? " · " : ""}
+              </>
+            ))}
+          </p>
           <a href="/service-areas/" class="link-underline" style="display:inline-block;margin-top:var(--space-5);font:var(--type-button);letter-spacing:var(--ls-button);text-transform:uppercase;color:var(--green-800);text-decoration:none">Full service area →</a>
         </Reveal>
       </div>
