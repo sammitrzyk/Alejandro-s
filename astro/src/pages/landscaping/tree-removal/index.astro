@@ -31,9 +31,6 @@ const SERVICES: [string, string, string, string][] = [
   [P + "hero-tree-removal.webp", "Crew member carrying a cut branch toward a loaded dump trailer", "Fallen trees & debris cleanup", "Removal of fallen trees and damaged limbs, with cleanup included according to the agreed scope."],
 ];
 
-const REMOVAL_POINTS = ["Dead or severely damaged trees", "Unwanted trees", "Fallen trees", "Trees interfering with planned construction", "Trees obstructing a new patio, driveway or landscape installation"];
-const TRIMMING_POINTS = ["Overgrown branches", "Branches extending over driveways or walkways", "Limbs growing toward a home", "Damaged branches", "Improving clearance around the property"];
-
 const COST_FACTORS: [string, string, string][] = [
   ["height", "Tree size", "Height, trunk diameter and canopy size influence how much material needs to be cut, handled and removed."],
   ["access", "Property access", "A tree in an open front yard may require a different approach than one behind a fence or in a confined backyard."],
@@ -42,17 +39,10 @@ const COST_FACTORS: [string, string, string][] = [
   ["hauling", "Cleanup & hauling", "The amount of wood and debris to be removed, along with the requested cleanup, affects the overall estimate."],
 ];
 
-const PROCESS: [string, string, string][] = [
-  ["estimate-request", "Request an estimate", "Tell us where the tree is and what you need done."],
-  ["property-review", "Property review", "We review the tree, surrounding structures and available access."],
-  ["estimate-approve", "Approve your estimate", "Review the proposed work, pricing and cleanup before scheduling."],
-  ["work-complete", "Tree work & cleanup", "We complete the agreed work and cleanup according to your estimate."],
-];
-
-const RELATED: [string, string, string][] = [
-  ["Shrub & hedge trimming", "/landscaping/trimming/", "Hedges and foundation shrubs — a separate service from tree work."],
-  ["Landscape installation", "/landscaping/installation/", "New beds, lawn or plantings once a tree is out of the way."],
-  ["Yard cleanups", "/landscaping/yard-cleanups/", "Leaf and debris cleanup once the yard is clear."],
+const RELATED: [string, string, string, string][] = [
+  ["/photos/stone-edge-bed.jpg", "Landscape installation", "New planting beds, shrubs and landscaping for the newly available space.", "/landscaping/installation/"],
+  ["/photos/sod/sod-first-watering-dusk.jpg", "Sod installation", "Establish a new lawn or restore an area once the ground has been properly prepared.", "/landscaping/sod-installation/"],
+  ["/photos/pool-pavers-after.jpg", "Paver patios", "Turn newly available backyard space into an outdoor living area.", "/hardscaping/paver-patios/"],
 ];
 
 const TOWN_LINKS: [string, string][] = [
@@ -121,63 +111,32 @@ const FAQ = [
     </Container>
   </Section>
 
-  {/* Featured photograph — tree work near homes (no fabricated before/after; see completion report) */}
+  {/* Does the whole tree need to come down? — single editorial feature combining the former
+      "roof" photo section and the removal-vs-trimming comparison, which repeated each other. */}
   <Section tone="sunken">
     <Container>
-      <div class="tr-feature" style="display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center">
+      <div class="tr-decide" style="display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px)">
         <Reveal>
-          <img src={P + "p1-before.webp"} alt="Mature tree canopy resting directly on a home's roofline, with branches covering the gutters" loading="lazy"
-            style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:var(--radius-image);display:block" />
-        </Reveal>
-        <Reveal delay={100}>
-          <SectionHead eyebrow="Tree removal near homes" title="When branches grow over your roof."
-            intro="Branches extending over a roof, driveway or neighboring property can make tree work more complicated. The size of the tree, its condition and the space around it all influence how the work is approached." />
-          <a href="#estimate" class="link-underline" style="display:inline-block;margin-top:var(--space-6);font:var(--type-button);letter-spacing:var(--ls-button);text-transform:uppercase;color:var(--green-800);text-decoration:none">Request a tree estimate →</a>
-        </Reveal>
-      </div>
-    </Container>
-  </Section>
-
-  {/* Removal vs. trimming — editorial comparison panel */}
-  <Section tone="light">
-    <Container>
-      <Reveal><SectionHead eyebrow="Removal or trimming" title="Does the whole tree need to come down?" /></Reveal>
-      <div class="tr-compare-panel" style="margin-top:var(--space-10);border:1px solid var(--border-hairline)">
-        <Reveal>
-          <div class="tr-compare-half" style="padding:clamp(28px,4vw,44px);background:var(--surface-page)">
-            <TreeIcon name="removal" size={40} style="color:var(--green-800)" />
-            <h3 style="font:var(--fw-regular) 1.375rem/1.3 var(--font-display);color:var(--text-primary);margin-top:var(--space-5)">Tree removal</h3>
-            <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);margin-top:var(--space-2)">When removing the entire tree may make sense.</p>
-            <ul style="margin:var(--space-5) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
-              {REMOVAL_POINTS.map((p) => (
-                <li style="display:flex;align-items:flex-start;gap:10px;font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary)">
-                  <TreeIcon name="check" size={16} style="color:var(--green-700);margin-top:3px" />
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <img src={P + "p1-before.webp"} alt="Mature tree canopy extending over a home's roofline, with branches resting on the shingles and gutters" loading="lazy"
+            style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 38%;border-radius:var(--radius-image);display:block" />
         </Reveal>
         <Reveal delay={80}>
-          <div class="tr-compare-half" style="padding:clamp(28px,4vw,44px);background:var(--green-50)">
-            <TreeIcon name="trimming" size={40} style="color:var(--green-800)" />
-            <h3 style="font:var(--fw-regular) 1.375rem/1.3 var(--font-display);color:var(--text-primary);margin-top:var(--space-5)">Tree trimming</h3>
-            <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);margin-top:var(--space-2)">When selective branch removal may be enough.</p>
-            <ul style="margin:var(--space-5) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
-              {TRIMMING_POINTS.map((p) => (
-                <li style="display:flex;align-items:flex-start;gap:10px;font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary)">
-                  <TreeIcon name="check" size={16} style="color:var(--green-700);margin-top:3px" />
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
+          <SectionHead eyebrow="Tree removal or trimming?" title="Does the whole tree need to come down?"
+            intro="Not necessarily. A tree growing over your roof, driveway or backyard may only need selective trimming. In other situations, removing the entire tree may be the better long-term option." />
+          <p style="font:var(--type-small);color:var(--text-muted);margin-top:var(--space-4);max-width:52ch">The right approach depends on the condition of the tree, the surrounding property and what you're trying to accomplish.</p>
+          <div class="tr-decide-points">
+            <div>
+              <h3 style="font:var(--fw-semibold) 1.0625rem/1.3 var(--font-sans);color:var(--text-primary)">When trimming may be enough</h3>
+              <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);margin-top:8px;max-width:48ch">If branches are crowding your roof, hanging over a driveway or blocking a walkway, selective trimming may provide the clearance you need while allowing you to keep the tree.</p>
+            </div>
+            <div>
+              <h3 style="font:var(--fw-semibold) 1.0625rem/1.3 var(--font-sans);color:var(--text-primary)">When removal makes more sense</h3>
+              <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);margin-top:8px;max-width:48ch">A dead, fallen or severely damaged tree may need to be removed entirely. Removal may also be appropriate when a tree occupies the space planned for a new patio, driveway or landscape installation.</p>
+            </div>
           </div>
+          <p style="font:var(--type-body);color:var(--text-secondary);margin-top:var(--space-6)">Not sure which option is right for your property? <a href="#estimate" class="link-underline">Request a tree estimate →</a></p>
         </Reveal>
       </div>
-      <Reveal style={{ marginTop: "var(--space-8)", display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "var(--space-6)" }}>
-        <a href="#estimate" class="link-underline" style="font:var(--type-button);letter-spacing:var(--ls-button);text-transform:uppercase;color:var(--green-800);text-decoration:none">Not sure which service you need? Request a tree estimate →</a>
-        <a href="/landscaping/trimming/" class="link-underline" style="font:var(--type-small);color:var(--text-muted);text-decoration:none">Looking for shrub or hedge trimming?</a>
-      </Reveal>
     </Container>
   </Section>
 
@@ -213,45 +172,44 @@ const FAQ = [
     </Container>
   </Section>
 
-  {/* Process — dark green illustrated timeline */}
+  {/* On the job — photography-led, dark green. Replaces the generic illustrated process
+      timeline with the thing that actually differentiates this from any other process list:
+      a real photo of the cleanup/hauling work, which is what homeowners actually ask about. */}
   <Section tone="dark">
     <Container>
-      <Reveal><SectionHead tone="dark" eyebrow="Our process" title="From estimate to cleanup." /></Reveal>
-      <ol class="tr-process" style="list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0">
-        {PROCESS.map(([icon, h, d], i) => (
-          <Reveal delay={i * 60}>
-            <li class="tr-process-step">
-              {i < PROCESS.length - 1 && <span class="tr-process-line" aria-hidden="true"></span>}
-              <div class="tr-process-icon">
-                <TreeIcon name={icon} size={26} style="color:var(--gold-500)" />
-              </div>
-              <div class="tr-process-text">
-                <span style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);color:var(--gold-500)">{String(i + 1).padStart(2, "0")}</span>
-                <h3 style="font:var(--fw-regular) 1.1875rem/1.3 var(--font-display);color:var(--text-on-dark);margin-top:6px">{h}</h3>
-                <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-on-dark-secondary);margin-top:6px;max-width:30ch">{d}</p>
-              </div>
-            </li>
-          </Reveal>
-        ))}
-      </ol>
+      <div class="tr-onjob" style="display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center">
+        <Reveal>
+          <SectionHead tone="dark" eyebrow="On the job" title="More than cutting down a tree."
+            intro="Where the tree comes down is only part of the job. Access to your property, nearby fences and landscaping, and the amount of wood and debris all affect how the work is planned." />
+          <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-on-dark-secondary);margin-top:var(--space-5);max-width:48ch">Before work begins, we confirm what will be removed, what gets hauled away and what you'd like left on the property.</p>
+        </Reveal>
+        <Reveal delay={80}>
+          <img src={P + "hero-tree-removal.webp"} alt="Crew member carrying a cut branch toward a loaded dump trailer, with a large downed tree trunk behind" loading="lazy"
+            style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-image);display:block" />
+        </Reveal>
+      </div>
     </Container>
   </Section>
 
-  {/* Related services */}
+  {/* Related services — photographic showcase using real completed projects, not tree photos */}
   <Section tone="light" tight>
     <Container>
-      <Reveal><SectionHead eyebrow="Related services" title="What comes after tree removal?" /></Reveal>
-      <div style="margin-top:var(--space-8)">
-        {RELATED.map(([label, href, note], i) => (
-          <Reveal delay={i * 50}>
-            <a href={href} class="tr-related-link" style="display:grid;gap:4px var(--space-6);align-items:baseline;padding:var(--space-5) 0;border-top:1px solid var(--border-hairline);text-decoration:none;color:inherit">
-              <span style="font:1.0625rem/1.3 var(--font-display);color:var(--text-primary)">{label}</span>
-              <span style="font:.9375rem/1.4 var(--font-sans);color:var(--text-secondary)">{note}</span>
+      <Reveal><SectionHead eyebrow="Related services" title="What comes after tree removal?" intro="Removing a tree can open up space for a new lawn, planting bed or outdoor living area." /></Reveal>
+      <div class="tr-related-grid" style="margin-top:var(--space-10)">
+        {RELATED.map(([img, label, note, href], i) => (
+          <Reveal delay={i * 60}>
+            <a href={href} class="tr-related-card" style="display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;padding:14px 0;border-top:1px solid var(--border-hairline)">
+              <img src={img} alt={label} loading="lazy" width="104" height="104" class="tr-related-img" style="width:104px;height:104px;flex:0 0 auto;object-fit:cover;border-radius:var(--radius-image);display:block" />
+              <span class="tr-related-text">
+                <span class="tr-related-title" style="display:block;font:1.125rem/1.3 var(--font-display);color:var(--text-primary)">{label}</span>
+                <span class="tr-related-note" style="display:block;font:.9375rem/1.4 var(--font-sans);color:var(--text-secondary);margin-top:4px">{note}</span>
+                <span class="link-underline" style="display:inline-block;margin-top:8px;font:var(--type-button);letter-spacing:var(--ls-button);text-transform:uppercase;color:var(--green-800)">Explore →</span>
+              </span>
             </a>
           </Reveal>
         ))}
       </div>
-      <p style="font:var(--type-caption);color:var(--text-muted);margin-top:var(--space-6);max-width:56ch">Additional landscaping work isn't included in a tree removal estimate — it's scoped and priced separately.</p>
+      <p style="font:var(--type-caption);color:var(--text-muted);margin-top:var(--space-8);max-width:60ch">Additional landscaping or hardscaping work isn't included in a tree removal estimate — it's scoped and priced separately. Looking for hedge shaping or yard cleanup instead? See <a href="/landscaping/trimming/" class="link-underline">shrub & hedge trimming</a> or <a href="/landscaping/yard-cleanups/" class="link-underline">yard cleanups</a>.</p>
     </Container>
   </Section>
 
@@ -302,22 +260,30 @@ const FAQ = [
     .tr-row img { width: 120px !important; height: 120px !important; }
   }
   @media (min-width: 760px) {
-    .tr-feature { grid-template-columns: 1.1fr 1fr !important; }
-    .tr-feature img { aspect-ratio: 4/3 !important; }
-    .tr-related-link { grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) !important; }
     .tr-cost-layout { grid-template-columns: 1fr 1.1fr !important; align-items: center !important; }
     .tr-cost-layout img { aspect-ratio: 4/3 !important; }
   }
 
-  /* Removal vs. trimming comparison panel */
-  .tr-compare-panel { display: grid; grid-template-columns: minmax(0,1fr); }
-  @media (min-width: 640px) {
-    .tr-compare-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .tr-compare-half:first-child { border-right: 1px solid var(--border-hairline); }
+  /* Does the whole tree need to come down? — editorial feature */
+  .tr-decide-points { display: flex; flex-direction: column; gap: 20px; margin-top: var(--space-6); }
+  @media (min-width: 760px) {
+    .tr-decide { grid-template-columns: .92fr 1fr !important; align-items: center; }
+    .tr-decide-points { flex-direction: row; gap: clamp(24px,3vw,40px); }
+    .tr-decide-points > div { flex: 1; }
   }
-  .tr-compare-half:not(:first-child) { border-top: 1px solid var(--border-hairline); }
+
+  /* On the job */
+  @media (min-width: 760px) {
+    .tr-onjob { grid-template-columns: .82fr 1fr !important; }
+  }
+
+  /* Related services — compact rows on mobile, photo-forward cards at desktop */
+  .tr-related-grid { display: grid; grid-template-columns: minmax(0,1fr); }
   @media (min-width: 640px) {
-    .tr-compare-half:not(:first-child) { border-top: none; }
+    .tr-related-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(24px,3vw,40px); }
+    .tr-related-card { flex-direction: column; align-items: stretch !important; padding: 0 !important; border-top: none !important; gap: 0 !important; }
+    .tr-related-img { width: 100% !important; height: auto !important; aspect-ratio: 4/3; }
+    .tr-related-title { margin-top: var(--space-4); }
   }
 
   /* Cost factors — native disclosure, styled */
@@ -335,24 +301,4 @@ const FAQ = [
     .tr-cost-toggle::after { transition: none; }
   }
 
-  /* Process timeline */
-  .tr-process-step { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-5); position: relative; padding-bottom: 32px; z-index: 0; }
-  .tr-process-step:last-child { padding-bottom: 0; }
-  .tr-process-icon {
-    width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border-dark);
-    display: grid; place-items: center; flex: 0 0 auto; position: relative; z-index: 1;
-    background: var(--green-950);
-  }
-  .tr-process-line {
-    position: absolute; left: 23.5px; top: 48px; bottom: -32px; width: 1px;
-    background: rgba(245,179,36,.35);
-  }
-  @media (min-width: 860px) {
-    .tr-process { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(24px,3vw,40px); align-items: start; }
-    .tr-process-step { grid-template-columns: 1fr; padding-bottom: 0; text-align: left; }
-    .tr-process-line {
-      left: 48px; right: calc(-1 * clamp(24px,3vw,40px)); top: 23.5px; bottom: auto; width: auto; height: 1px;
-    }
-    .tr-process-text { margin-top: var(--space-5); }
-  }
 </style>
