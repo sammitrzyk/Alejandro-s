@@ -16,6 +16,7 @@ import Reveal from "../../../components/Reveal.astro";
 import HeroVideo from "../../../components/HeroVideo.astro";
 import Button from "../../../components/Button.astro";
 import Icon from "../../../components/Icon.astro";
+import TreeIcon from "../../../components/TreeIcon.astro";
 import SectionHead from "../../../components/SectionHead.astro";
 import QuestionList from "../../../components/QuestionList.astro";
 import EstimateBand from "../../../components/EstimateBand.astro";
@@ -33,19 +34,19 @@ const SERVICES: [string, string, string, string][] = [
 const REMOVAL_POINTS = ["Dead or severely damaged trees", "Unwanted trees", "Fallen trees", "Trees interfering with planned construction", "Trees obstructing a new patio, driveway or landscape installation"];
 const TRIMMING_POINTS = ["Overgrown branches", "Branches extending over driveways or walkways", "Limbs growing toward a home", "Damaged branches", "Improving clearance around the property"];
 
-const COST_FACTORS: [string, string][] = [
-  ["Tree size", "Height, trunk diameter and the amount of material involved."],
-  ["Property access", "The space available to reach the tree and remove material."],
-  ["Nearby structures", "Homes, fences, driveways and other property features that influence the work."],
-  ["Tree condition", "Whether the tree is standing, fallen or damaged."],
-  ["Cleanup & hauling", "The amount of wood, branches and debris included in the requested scope."],
+const COST_FACTORS: [string, string, string][] = [
+  ["height", "Tree size", "Height, trunk diameter and canopy size influence how much material needs to be cut, handled and removed."],
+  ["access", "Property access", "A tree in an open front yard may require a different approach than one behind a fence or in a confined backyard."],
+  ["house-tree", "Nearby structures", "Roofs, fences, driveways and neighboring properties can affect how branches and sections of the tree are removed."],
+  ["damaged", "Tree condition", "Standing, fallen and damaged trees can require different equipment, planning and amounts of labor."],
+  ["hauling", "Cleanup & hauling", "The amount of wood and debris to be removed, along with the requested cleanup, affects the overall estimate."],
 ];
 
-const PROCESS: [string, string][] = [
-  ["Request an estimate", "Tell us where the tree is located and what you'd like to have done."],
-  ["Review the property", "We review the tree, surrounding structures, access and requested work."],
-  ["Confirm the scope", "Review the proposed work, pricing and cleanup arrangements before scheduling."],
-  ["Complete the work", "The agreed tree work and associated cleanup, completed according to the approved scope."],
+const PROCESS: [string, string, string][] = [
+  ["estimate-request", "Request an estimate", "Tell us where the tree is and what you need done."],
+  ["property-review", "Property review", "We review the tree, surrounding structures and available access."],
+  ["estimate-approve", "Approve your estimate", "Review the proposed work, pricing and cleanup before scheduling."],
+  ["work-complete", "Tree work & cleanup", "We complete the agreed work and cleanup according to your estimate."],
 ];
 
 const RELATED: [string, string, string][] = [
@@ -129,7 +130,7 @@ const FAQ = [
             style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:var(--radius-image);display:block" />
         </Reveal>
         <Reveal delay={100}>
-          <SectionHead eyebrow="Tree removal near homes" title="Trees close to your home."
+          <SectionHead eyebrow="Tree removal near homes" title="When branches grow over your roof."
             intro="Branches extending over a roof, driveway or neighboring property can make tree work more complicated. The size of the tree, its condition and the space around it all influence how the work is approached." />
           <a href="#estimate" class="link-underline" style="display:inline-block;margin-top:var(--space-6);font:var(--type-button);letter-spacing:var(--ls-button);text-transform:uppercase;color:var(--green-800);text-decoration:none">Request a tree estimate →</a>
         </Reveal>
@@ -137,70 +138,97 @@ const FAQ = [
     </Container>
   </Section>
 
-  {/* Removal vs. trimming — consolidated decision-making section */}
+  {/* Removal vs. trimming — editorial comparison panel */}
   <Section tone="light">
     <Container>
       <Reveal><SectionHead eyebrow="Removal or trimming" title="Does the whole tree need to come down?" /></Reveal>
-      <div class="tr-compare" style="margin-top:var(--space-10)">
+      <div class="tr-compare-panel" style="margin-top:var(--space-10);border:1px solid var(--border-hairline)">
         <Reveal>
-          <h3 style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--gold-text);margin-bottom:var(--space-4)">Tree removal may be appropriate for</h3>
-          <ul style="margin:0;padding:0;list-style:none">
-            {REMOVAL_POINTS.map((p) => (
-              <li style="font:1rem/1.6 var(--font-sans);color:var(--text-secondary);padding:10px 0;border-top:1px solid var(--border-hairline)">{p}</li>
-            ))}
-          </ul>
+          <div class="tr-compare-half" style="padding:clamp(28px,4vw,44px);background:var(--surface-page)">
+            <TreeIcon name="removal" size={40} style="color:var(--green-800)" />
+            <h3 style="font:var(--fw-regular) 1.375rem/1.3 var(--font-display);color:var(--text-primary);margin-top:var(--space-5)">Tree removal</h3>
+            <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);margin-top:var(--space-2)">When removing the entire tree may make sense.</p>
+            <ul style="margin:var(--space-5) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+              {REMOVAL_POINTS.map((p) => (
+                <li style="display:flex;align-items:flex-start;gap:10px;font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary)">
+                  <TreeIcon name="check" size={16} style="color:var(--green-700);margin-top:3px" />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
         <Reveal delay={80}>
-          <h3 style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--gold-text);margin-bottom:var(--space-4)">Tree trimming may be appropriate for</h3>
-          <ul style="margin:0;padding:0;list-style:none">
-            {TRIMMING_POINTS.map((p) => (
-              <li style="font:1rem/1.6 var(--font-sans);color:var(--text-secondary);padding:10px 0;border-top:1px solid var(--border-hairline)">{p}</li>
-            ))}
-          </ul>
+          <div class="tr-compare-half" style="padding:clamp(28px,4vw,44px);background:var(--green-50)">
+            <TreeIcon name="trimming" size={40} style="color:var(--green-800)" />
+            <h3 style="font:var(--fw-regular) 1.375rem/1.3 var(--font-display);color:var(--text-primary);margin-top:var(--space-5)">Tree trimming</h3>
+            <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);margin-top:var(--space-2)">When selective branch removal may be enough.</p>
+            <ul style="margin:var(--space-5) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+              {TRIMMING_POINTS.map((p) => (
+                <li style="display:flex;align-items:flex-start;gap:10px;font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary)">
+                  <TreeIcon name="check" size={16} style="color:var(--green-700);margin-top:3px" />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
       </div>
-      <Reveal style={{ marginTop: "var(--space-8)" }}>
-        <p style="font:var(--type-body);color:var(--text-secondary)">Not sure which service you need? <a href="#estimate" class="link-underline">Request an estimate</a> so we can review the tree and the surrounding property.</p>
-        <p style="font:var(--type-small);color:var(--text-muted);margin-top:var(--space-3)">Looking for shrub or hedge trimming instead? See <a href="/landscaping/trimming/" class="link-underline">shrub & hedge trimming</a>.</p>
+      <Reveal style={{ marginTop: "var(--space-8)", display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "var(--space-6)" }}>
+        <a href="#estimate" class="link-underline" style="font:var(--type-button);letter-spacing:var(--ls-button);text-transform:uppercase;color:var(--green-800);text-decoration:none">Not sure which service you need? Request a tree estimate →</a>
+        <a href="/landscaping/trimming/" class="link-underline" style="font:var(--type-small);color:var(--text-muted);text-decoration:none">Looking for shrub or hedge trimming?</a>
       </Reveal>
     </Container>
   </Section>
 
-  {/* Cost factors */}
+  {/* Cost factors — photo + interactive disclosure list */}
   <Section tone="sunken" tight>
     <Container>
-      <Reveal><SectionHead eyebrow="Tree removal cost" title="What affects the cost of tree removal?" intro="The cost of removing a tree depends on more than its height. Where it stands, what surrounds it and how the material is handled all influence the estimate." /></Reveal>
-      <div style="margin-top:var(--space-10)">
-        {COST_FACTORS.map(([h, d], i) => (
-          <Reveal delay={i * 50}>
-            <div style="display:grid;grid-template-columns:44px 1fr;gap:var(--space-4);padding:var(--space-5) 0;border-top:1px solid var(--border-hairline)">
-              <span style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);color:var(--gold-text);padding-top:3px">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 style="font:var(--fw-semibold) 1.0625rem/1.3 var(--font-sans);color:var(--text-primary);margin-bottom:4px">{h}</h3>
-                <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);max-width:48ch">{d}</p>
-              </div>
-            </div>
+      <div class="tr-cost-layout" style="display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px)">
+        <Reveal>
+          <img src="/photos/tree/tall-tree-climber-removal.jpg" alt="Climber working high in a tall tree in a confined backyard beside a pool, with equipment and fencing nearby" loading="lazy"
+            style="width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%;border-radius:var(--radius-image);display:block" />
+        </Reveal>
+        <Reveal delay={80}>
+          <SectionHead eyebrow="Tree removal cost" title="What affects the cost of tree removal?"
+            intro="Two trees of the same height can require very different amounts of work. Access, surrounding structures and cleanup all play a role in your estimate." />
+          <div class="tr-cost-list" style="margin-top:var(--space-8)">
+            {COST_FACTORS.map(([icon, h, d], i) => (
+              <details class="tr-cost-item" open={i === 0} style="border-top:1px solid var(--border-hairline)">
+                <summary style="display:flex;align-items:center;gap:var(--space-4);padding:16px 0;cursor:pointer;list-style:none">
+                  <TreeIcon name={icon} size={26} style="color:var(--green-700)" />
+                  <span style="flex:1;font:var(--fw-semibold) 1.0625rem/1.3 var(--font-sans);color:var(--text-primary)">{h}</span>
+                  <span class="tr-cost-toggle" aria-hidden="true"></span>
+                </summary>
+                <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);max-width:48ch;margin:0 0 20px 42px">{d}</p>
+              </details>
+            ))}
+          </div>
+          <Reveal style={{ marginTop: "var(--space-8)" }}>
+            <p style="font:var(--type-small);color:var(--text-secondary);margin-bottom:var(--space-5)">Get an estimate based on your tree and your property.</p>
+            <Button variant="primary" size="md" href="#estimate">Request a tree estimate →</Button>
           </Reveal>
-        ))}
+        </Reveal>
       </div>
-      <Reveal style={{ marginTop: "var(--space-8)" }}>
-        <a href="#estimate" class="link-underline" style="display:inline-block;font:var(--type-button);letter-spacing:var(--ls-button);text-transform:uppercase;color:var(--green-800);text-decoration:none">Request an estimate →</a>
-      </Reveal>
     </Container>
   </Section>
 
-  {/* Process */}
-  <Section tone="light">
+  {/* Process — dark green illustrated timeline */}
+  <Section tone="dark">
     <Container>
-      <Reveal><SectionHead eyebrow="Our process" title="From estimate to cleanup." /></Reveal>
-      <ol style="list-style:none;margin:var(--space-10) 0 0;padding:0;border-bottom:1px solid var(--border-hairline)">
-        {PROCESS.map(([h, d], i) => (
-          <Reveal delay={i * 50}>
-            <li style="display:grid;grid-template-columns:36px 1fr;gap:var(--space-4);border-top:1px solid var(--border-hairline);padding:var(--space-5) 0">
-              <span style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);color:var(--gold-text);padding-top:2px">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 style="font:var(--fw-semibold) 1.0625rem/1.3 var(--font-sans);color:var(--text-primary);margin-bottom:4px">{h}</h3>
-                <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-secondary);max-width:52ch">{d}</p>
+      <Reveal><SectionHead tone="dark" eyebrow="Our process" title="From estimate to cleanup." /></Reveal>
+      <ol class="tr-process" style="list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0">
+        {PROCESS.map(([icon, h, d], i) => (
+          <Reveal delay={i * 60}>
+            <li class="tr-process-step">
+              {i < PROCESS.length - 1 && <span class="tr-process-line" aria-hidden="true"></span>}
+              <div class="tr-process-icon">
+                <TreeIcon name={icon} size={26} style="color:var(--gold-500)" />
+              </div>
+              <div class="tr-process-text">
+                <span style="font:var(--type-eyebrow);letter-spacing:var(--ls-eyebrow);color:var(--gold-500)">{String(i + 1).padStart(2, "0")}</span>
+                <h3 style="font:var(--fw-regular) 1.1875rem/1.3 var(--font-display);color:var(--text-on-dark);margin-top:6px">{h}</h3>
+                <p style="font:.9375rem/1.5 var(--font-sans);color:var(--text-on-dark-secondary);margin-top:6px;max-width:30ch">{d}</p>
               </div>
             </li>
           </Reveal>
@@ -276,10 +304,55 @@ const FAQ = [
   @media (min-width: 760px) {
     .tr-feature { grid-template-columns: 1.1fr 1fr !important; }
     .tr-feature img { aspect-ratio: 4/3 !important; }
-    .tr-compare { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: clamp(28px,4vw,72px) !important; }
     .tr-related-link { grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) !important; }
+    .tr-cost-layout { grid-template-columns: 1fr 1.1fr !important; align-items: center !important; }
+    .tr-cost-layout img { aspect-ratio: 4/3 !important; }
   }
-  @media (max-width: 759px) {
-    .tr-compare + div { margin-top: var(--space-8); }
+
+  /* Removal vs. trimming comparison panel */
+  .tr-compare-panel { display: grid; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 640px) {
+    .tr-compare-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .tr-compare-half:first-child { border-right: 1px solid var(--border-hairline); }
+  }
+  .tr-compare-half:not(:first-child) { border-top: 1px solid var(--border-hairline); }
+  @media (min-width: 640px) {
+    .tr-compare-half:not(:first-child) { border-top: none; }
+  }
+
+  /* Cost factors — native disclosure, styled */
+  .tr-cost-item summary { -webkit-tap-highlight-color: transparent; }
+  .tr-cost-item summary::-webkit-details-marker { display: none; }
+  .tr-cost-item summary:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+  .tr-cost-toggle { position: relative; width: 16px; height: 16px; flex: 0 0 auto; }
+  .tr-cost-toggle::before, .tr-cost-toggle::after {
+    content: ""; position: absolute; background: var(--green-700); border-radius: 1px;
+  }
+  .tr-cost-toggle::before { left: 0; top: 7px; width: 16px; height: 1.5px; }
+  .tr-cost-toggle::after { left: 7px; top: 0; width: 1.5px; height: 16px; transition: transform .2s ease; }
+  .tr-cost-item[open] .tr-cost-toggle::after { transform: rotate(90deg); opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .tr-cost-toggle::after { transition: none; }
+  }
+
+  /* Process timeline */
+  .tr-process-step { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-5); position: relative; padding-bottom: 32px; z-index: 0; }
+  .tr-process-step:last-child { padding-bottom: 0; }
+  .tr-process-icon {
+    width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border-dark);
+    display: grid; place-items: center; flex: 0 0 auto; position: relative; z-index: 1;
+    background: var(--green-950);
+  }
+  .tr-process-line {
+    position: absolute; left: 23.5px; top: 48px; bottom: -32px; width: 1px;
+    background: rgba(245,179,36,.35);
+  }
+  @media (min-width: 860px) {
+    .tr-process { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(24px,3vw,40px); align-items: start; }
+    .tr-process-step { grid-template-columns: 1fr; padding-bottom: 0; text-align: left; }
+    .tr-process-line {
+      left: 48px; right: calc(-1 * clamp(24px,3vw,40px)); top: 23.5px; bottom: auto; width: auto; height: 1px;
+    }
+    .tr-process-text { margin-top: var(--space-5); }
   }
 </style>
