@@ -26,6 +26,7 @@ const title = t.title ?? `Landscaping & Hardscaping in ${t.town}, PA | Alejandro
 const description = t.description ?? `Patios, walls, walkways, landscape installation and commercial grounds work in ${t.town}, PA by Alejandro's Landscapes, with completed local projects.`;
 const path = `/service-areas/${t.slug}/`;
 const crumbs: [string, string][] = [["Home", "/"], ["Service areas", "/service-areas/"], [t.town, path]];
+const nearby = TOWNS_DATA.filter((x) => x.county === t.county && x.slug !== t.slug).slice(0, 6);
 const faq = [
   { question: `Does Alejandro's Landscapes serve ${t.town}?`, answer: `Yes. ${t.town} is inside our regular service area, which covers towns within about thirty miles of New Cumberland.`, linkLabel: null, href: null },
   { question: `What services are available in ${t.town}?`, answer: "The same landscaping, hardscaping and commercial services we offer across the area: patios, walls, walkways, driveways, landscape installation, bed work and trimming. Each is linked above.", linkLabel: null, href: null },
@@ -88,6 +89,17 @@ const faq = [
       </div>
     </Container>
   </Section>
+
+  {nearby.length > 0 && (
+    <Section tone="light" tight>
+      <Container>
+        <h2 style="font:var(--type-h3);margin-bottom:var(--space-4)">Nearby {t.county} service areas</h2>
+        <p style="margin-bottom:0">
+          We also do landscaping and hardscaping work in {nearby.map((n, i) => (<>{i > 0 ? ", " : ""}<a href={`/service-areas/${n.slug}/`} style="color:var(--green-800)">{n.town}</a></>))}, and across the rest of our <a href="/service-areas/" style="color:var(--green-800)">service area</a>.
+        </p>
+      </Container>
+    </Section>
+  )}
 
   <Section tone="sunken" tight>
     <Container>
